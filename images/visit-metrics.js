@@ -1,12 +1,14 @@
 (() => {
   const measurementId = document.currentScript.dataset.measurementId;
+  const clarityId = document.currentScript.dataset.clarityId;
   const settings = document.getElementById('visit-settings');
   const notice = document.getElementById('visit-notice');
   const [accept, decline] = notice.querySelectorAll('button');
-  const preference = 'visit-metrics-v1';
+  const preference = 'visit-metrics-v2';
   const disableKey = 'ga-disable-' + measurementId;
   const cookiePrefix = 'site_metrics';
   let started = false;
+  let clarityStarted = false;
 
   function startMeasurement() {
     window[disableKey] = false;
@@ -36,6 +38,21 @@
     tag.referrerPolicy = 'origin';
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
     document.head.append(tag);
+
+    // Keep query strings and fragments out of session recordings.
+    if (!location.search && !location.hash) {
+      clarityStarted = true;
+      window.clarity = function () {
+        (window.clarity.q = window.clarity.q || []).push(arguments);
+      };
+      window.clarity('consentv2', {ad_Storage: 'denied', analytics_Storage: 'granted'});
+
+      const clarityTag = document.createElement('script');
+      clarityTag.async = true;
+      clarityTag.referrerPolicy = 'no-referrer';
+      clarityTag.src = 'https://www.clarity.ms/tag/' + clarityId;
+      document.head.append(clarityTag);
+    }
   }
 
   function saveChoice(choice) {
@@ -66,6 +83,10 @@
       document.cookie = expired + '; Domain=' + location.hostname;
     }
     saveChoice('denied');
+    if (clarityStarted) {
+      window.clarity('consentv2', {ad_Storage: 'denied', analytics_Storage: 'denied'});
+      location.reload();
+    }
   });
 
   let choice;
