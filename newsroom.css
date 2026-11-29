@@ -174,3 +174,23 @@ html[data-site-theme="dark"] #newsroom .nr-coach{background:#f4f1ea;color:#17191
  #newsroom .nr-hud{max-width:420px;left:36px;top:calc(50% - 12px);transform:translateY(-50%)}
  #newsroom .nr-foot{left:36px;right:36px}
 }
+
+#newsroom .nr-foot .nr-3d-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: #fff;
+  background: #9e2433;
+  border: 1px solid #9e2433;
+  border-radius: 3px;
+  font: 600 13px/1.2 "DM Sans", system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}
+#newsroom .nr-foot .nr-3d-link:hover,
+#newsroom .nr-foot .nr-3d-link:focus-visible {
+  background: #781a26;
+  color: #fff;
+}
