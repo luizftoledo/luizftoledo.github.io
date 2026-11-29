@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Luiz Fernando Toledo | 3D portfolio</title>
+  <meta name="description" content="Explore Luiz Fernando Toledo’s interactive journalism portfolio and curriculum vitae." />
+  <link rel="canonical" href="https://luizftoledo.github.io/3d-portfolio/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-Db1pRNHa.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BJByT2BG.css">
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <!-- Floating 3D-projected section tags -->
+  <div id="hotspot-layer" aria-label="Portfolio sections"></div>
+
+  <!-- Loading screen -->
+  <div id="loader-overlay">
+    <div class="loader-card">
+      <h2 id="loader-title">Loading the newsroom</h2>
+      <p class="loader-sub" id="loader-status" role="status">Loading the 3D scene…</p>
+      <div class="loader-bar" aria-hidden="true"><div class="loader-bar-fill" id="loader-fill"></div></div>
+      <noscript><p>Enable JavaScript to visit the 3D newsroom. The standard portfolio and CV are available above.</p></noscript>
+    </div>
+  </div>
+
+  <header id="hud-top">
+    <div class="brand-block editorial-panel">
+      <div class="brand-copy">
+        <h1 class="brand-name">Luiz Fernando Toledo</h1>
+        <p class="brand-role" id="brand-role">3D journalism portfolio</p>
+      </div>
+    </div>
+    <a class="action-btn editorial-panel standard-portfolio" id="standard-portfolio" href="../#newsroom">Standard portfolio</a>
+  </header>
+
+  <nav id="scene-controls" aria-label="Portfolio and scene controls">
+    <a class="action-btn editorial-panel" id="btn-open-resume" href="../resume.html">View CV</a>
+    <details id="scene-options" hidden>
+      <summary class="action-btn editorial-panel" id="scene-options-label">Options</summary>
+      <div class="scene-menu editorial-panel">
+        <button type="button" class="action-btn" id="btn-immersive-toggle">Immersive view</button>
+        <button type="button" class="action-btn" id="btn-cam-toggle">Panoramic view</button>
+        <button type="button" class="action-btn" id="btn-open-archive">Reporting archive</button>
+        <button type="button" class="action-btn lang-btn" id="btn-lang">Português</button>
+      </div>
+    </details>
+  </nav>
+
+  <!-- Subtle bottom invitation + proximity open & front-view pills -->
+  <div id="bottom-cue">
+    <div class="nearby-pill-row">
+      <button type="button" id="nearby-front-pill" hidden>Front view</button>
+      <button type="button" id="nearby-open-pill" hidden>Open section ↗</button>
+    </div>
+    <p id="subtle-prompt">Walk with the arrow keys, scroll to zoom in close, and click any screen to open the portfolio</p>
+  </div>
+
+  <!-- Touch virtual thumbstick (automatically shown on mobile / coarse-pointer screens) -->
+  <div id="mobile-joystick" aria-hidden="true">
+    <div id="mobile-joystick-knob"></div>
+  </div>
+
+  <!-- Real Portfolio Screen Modal (renders authentic luizftoledo.github.io pages) -->
+  <div id="screen-modal" hidden role="dialog" aria-modal="true" aria-labelledby="screen-modal-title">
+    <div class="monitor-bezel">
+      <div class="monitor-topbar">
+        <div class="monitor-title-wrap">
+          <span class="lft-logo">LFT<span>.</span></span>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <h3 id="screen-modal-title">Video reporting</h3>
+        </div>
+
+        <div class="monitor-actions">
+          <button type="button" class="mon-link-btn" id="btn-back-subpage" hidden>← Back</button>
+          <button type="button" class="mon-link-btn" id="btn-toggle-fullsite">Full page</button>
+          <button type="button" class="mon-link-btn lang-btn" id="btn-modal-lang" title="Mudar idioma">Português</button>
+          <a class="mon-link-btn ext-desktop-only" id="btn-ext-open" href="../" target="_blank" rel="noopener">New tab ↗</a>
+          <button type="button" class="back-3d-btn" id="btn-close-screen">← Back to 3D</button>
+        </div>
+      </div>
+
+      <div class="monitor-viewport">
+        <iframe id="portfolio-main-iframe" title="Luiz Fernando Toledo portfolio"></iframe>
+        <iframe id="portfolio-sub-iframe" title="Portfolio page" hidden></iframe>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
