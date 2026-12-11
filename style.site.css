@@ -365,3 +365,31 @@ html #newsroom .nr-panel h3, html #newsroom .nr-items b { font-family: var(--ser
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media print { nav, .site-theme-toggle, #newsroom, .reels-carousel-container { display: none; } }
+
+/* Selected recognition: a slim editorial strip at the top of the portfolio. */
+.portfolio-recognition {
+  border-block-end: 1px solid var(--line);
+  background: var(--surface);
+}
+.portfolio-recognition-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 20px;
+  padding-block: 17px;
+}
+.recognition-trophy { color: var(--red); flex: none; }
+.portfolio-recognition p {
+  margin: 0;
+  min-width: 0;
+  font: 400 13px/1.45 var(--sans);
+}
+.portfolio-recognition a { font-weight: 650; text-decoration-thickness: 1px; }
+.portfolio-recognition p span { display: block; color: var(--muted); margin-top: 2px; }
+.portfolio-recognition p + p { border-inline-start: 1px solid var(--line); padding-inline-start: 20px; }
+@media (max-width: 680px) {
+  .portfolio-recognition-inner { grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; padding-block: 14px; }
+  .recognition-trophy { grid-row: 1 / span 2; align-self: start; margin-top: 2px; }
+  .portfolio-recognition p { grid-column: 2; }
+  .portfolio-recognition p + p { border-inline-start: 0; padding-inline-start: 0; }
+}
