@@ -59,229 +59,8 @@
 <link rel="alternate" hreflang="en" href="https://luizftoledo.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://luizftoledo.github.io/pt.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://luizftoledo.github.io/#person","name":"Luiz Fernando Toledo","alternateName":"Luiz Fernando Toledo Antunes","url":"https://luizftoledo.github.io/","image":"https://luizftoledo.github.io/images/luiz-fernando-toledo.jpg","jobTitle":"Investigative journalist","description":"Brazilian investigative journalist working on public records, freedom of information, data journalism and transparency. Founder of Data Fixers and cofounder of Fiquem Sabendo.","worksFor":{"@type":"NewsMediaOrganization","name":"BBC News Brasil","url":"https://www.bbc.com/portuguese"},"sameAs":["https://datafixers.org/transparencia/","https://datafixers.org/transparency/","https://www.polis.cam.ac.uk/people/luiz-fernando-toledo","https://brown.columbia.edu/portfolio/luiz-fernando-toledo/","https://reutersinstitute.politics.ox.ac.uk/people/luiz-fernando-toledo-antunes","https://www.instagram.com/luizftoledo/"],"knowsAbout":["Jornalismo investigativo","Lei de Acesso à Informação","Transparência pública","Data journalism","Freedom of information"]},{"@type":"WebSite","@id":"https://luizftoledo.github.io/#website","name":"Luiz Fernando Toledo","url":"https://luizftoledo.github.io/","inLanguage":"en","publisher":{"@id":"https://luizftoledo.github.io/#person"}},{"@type":"ProfilePage","@id":"https://luizftoledo.github.io/#profile","url":"https://luizftoledo.github.io/","name":"Luiz Fernando Toledo | Investigative journalist, data and FOI","mainEntity":{"@id":"https://luizftoledo.github.io/#person"},"inLanguage":"en","isPartOf":{"@id":"https://luizftoledo.github.io/#website"}}]}</script>
-  <style id="story-intro-css">
-    #story-intro {
-      position: relative;
-      height: 420vh;
-      background: #0f1013;
-      color: #f4f3ee;
-      border-bottom: 1px solid rgba(236, 235, 230, .15);
-    }
-    .si-sticky {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      height: 100dvh;
-      width: 100%;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(64px, 8vh, 88px) clamp(20px, 5vw, 64px) clamp(56px, 8vh, 76px);
-    }
-    .si-bg-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      opacity: 0;
-      pointer-events: none;
-      will-change: opacity, transform;
-    }
-    .si-bg-layer img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 40%;
-      display: block;
-      filter: saturate(0.85) contrast(1.04);
-    }
-    .si-bg-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg, rgba(15, 16, 19, .86) 0%, rgba(15, 16, 19, .58) 56%, rgba(15, 16, 19, .26) 100%),
-        linear-gradient(180deg, rgba(15, 16, 19, .22) 0%, rgba(15, 16, 19, .74) 100%);
-    }
-    .si-stage { z-index: 2; }
-    .si-foot { z-index: 5; }
-    .si-top {
-      position: absolute;
-      top: clamp(18px, 3vw, 32px);
-      left: clamp(20px, 4vw, 48px);
-      right: clamp(20px, 4vw, 48px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 5;
-    }
-    .si-brand {
-      font: 600 1.35rem/1 var(--serif, Georgia, serif);
-      color: #f4f3ee;
-      letter-spacing: -.02em;
-    }
-    .si-brand span { color: #f26470; }
-    .si-skip {
-      background: none;
-      border: 1px solid rgba(244, 243, 238, .28);
-      color: #f4f3ee;
-      padding: 8px 14px;
-      font: 500 13px/1 var(--sans, sans-serif);
-      text-decoration: none;
-      transition: border-color .2s, color .2s;
-    }
-    .si-actions { display: flex; align-items: center; gap: 8px; }
-    .si-skip:hover { border-color: #f26470; color: #f26470; }
-    .si-stage {
-      position: relative;
-      width: 100%;
-      max-width: 920px;
-      height: 100%;
-      min-height: 320px;
-    }
-    .si-beat {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      will-change: opacity, transform;
-      transition: opacity 0.14s ease-out, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .si-beat.is-active { pointer-events: auto; }
-    .si-kicker {
-      font: 500 12.5px/1.2 var(--sans, sans-serif);
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: #f26470;
-      margin-bottom: 14px;
-    }
-    .si-h {
-      font: 500 clamp(1.65rem, min(4.2vw, 6vh), 3.35rem)/1.1 var(--serif, Georgia, serif);
-      letter-spacing: -.025em;
-      color: #f4f3ee;
-      margin: 0 0 18px;
-      max-width: 24ch;
-    }
-    .si-u {
-      text-decoration: underline;
-      text-decoration-color: #f26470;
-      text-decoration-thickness: 4px;
-      text-underline-offset: 6px;
-    }
-        .si-p {
-      font: 400 clamp(0.95rem, min(1.3vw, 2.2vh), 1.1rem)/1.58 var(--sans, sans-serif);
-      color: #c9cdd4;
-      max-width: 60ch;
-      margin: 0;
-    }
-    .si-p a {
-      color: #f4f3ee;
-      text-decoration: underline;
-      text-decoration-color: #f26470;
-      text-underline-offset: 3px;
-    }
-    .si-p a:hover { color: #f26470; }
-    .si-foot {
-      position: absolute;
-      bottom: clamp(18px, 3vw, 32px);
-      left: clamp(20px, 4vw, 48px);
-      right: clamp(20px, 4vw, 48px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font: 500 12.5px/1 var(--sans, sans-serif);
-      color: #c9cdd4;
-    }
-    .si-bar {
-      width: clamp(72px, 24vw, 160px);
-      height: 2px;
-      background: rgba(244, 243, 238, .2);
-      overflow: hidden;
-    }
-    .si-bar > i {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: #f26470;
-    }
-    .si-scroll-cue {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: #f4f3ee;
-    }
-    .si-mouse {
-      width: 22px;
-      height: 34px;
-      border: 1.8px solid rgba(244, 243, 238, .85);
-      border-radius: 12px;
-      position: relative;
-      display: inline-block;
-      flex: none;
-    }
-    .si-mouse i {
-      position: absolute;
-      left: 50%;
-      top: 6px;
-      width: 3px;
-      height: 7px;
-      margin-left: -1.5px;
-      border-radius: 2px;
-      background: #f26470;
-      animation: siWheel 1.5s ease-in-out infinite;
-    }
-    .si-finger {
-      display: none;
-      width: 14px;
-      height: 28px;
-      border: 1.5px solid rgba(244, 243, 238, .65);
-      border-radius: 999px;
-      position: relative;
-      flex: none;
-    }
-    .si-finger i {
-      position: absolute;
-      left: 50%;
-      top: 5px;
-      width: 6px;
-      height: 6px;
-      margin-left: -3px;
-      border-radius: 50%;
-      background: #f26470;
-      animation: siSwipe 1.4s ease-in-out infinite;
-    }
-    @keyframes siWheel {
-      0% { transform: translateY(0); opacity: 1; }
-      70% { transform: translateY(10px); opacity: 0.2; }
-      100% { transform: translateY(0); opacity: 1; }
-    }
-    @keyframes siSwipe {
-      0% { transform: translateY(11px); opacity: 0.35; }
-      55% { transform: translateY(0); opacity: 1; }
-      100% { transform: translateY(11px); opacity: 0.35; }
-    }
-    @media (max-width: 600px), (hover: none) {
-      .si-mouse { display: none; }
-      .si-finger { display: inline-block; }
-    }
-    .site-theme-toggle {
-      transition: opacity .25s ease, transform .25s ease;
-    }
-    body.in-story-intro .site-theme-toggle {
-      opacity: 0 !important;
-      pointer-events: none !important;
-      transform: translateY(10px);
-    }
-    @media (max-width: 600px) {
-      .si-h { font-size: clamp(1.65rem, 6.8vw, 2.15rem); line-height: 1.12; }
-      .si-u { text-decoration-thickness: 3px; text-underline-offset: 4px; }
-      .si-p { font-size: 0.96rem; line-height: 1.55; }
-    }
+  <link rel="stylesheet" href="/portfolio-cover.css">
+  <style>
     .is-collapsed-card { display: none !important; }
     .show-more-wrap { margin-top: 24px; }
     .show-more-btn {
@@ -305,59 +84,77 @@
 <body>
   <section id="story-intro" aria-label="Selected investigations">
     <div class="si-sticky">
-      <div class="si-bg-layer" data-bg="0" style="opacity:1;"><picture><source media="(max-width: 600px)" srcset="images/intro-pau-brasil-mobile.webp"><img src="images/intro-pau-brasil.webp" alt="" fetchpriority="high"></picture></div>
-      <div class="si-bg-layer" data-bg="1"><img src="images/intro-epstein-doj.webp" alt="" fetchpriority="low" decoding="async"></div>
-      <div class="si-bg-layer" data-bg="2"><img src="images/intro-copied-bill.webp" alt="" fetchpriority="low" decoding="async"></div>
-      <div class="si-bg-layer" data-bg="3"><img src="images/intro-quarry-labor.jpg" alt="" fetchpriority="low" decoding="async"></div>
-      <div class="si-bg-layer" data-bg="4"><img src="images/ai_fake_doctors_youtube.webp" alt="" fetchpriority="low" decoding="async"></div>
-      <div class="si-bg-scrim" aria-hidden="true"></div>
-      <div class="si-top">
-        <span class="si-brand">LFT<span>.</span></span>
+      <header class="si-top">
+        <div class="si-name">
+          <span class="si-portrait"><img src="images/luiz-fernando-toledo.jpg" width="52" height="52" alt=""></span>
+          <div>Luiz Fernando Toledo<span>Investigative journalist</span></div>
+        </div>
         <div class="si-actions">
-          <a href="#site-nav" class="si-skip">Skip to portfolio ↓</a>
+          <a href="reportagens/">Reporting archive</a>
+          <a href="resume.html">Resume</a>
+          <a href="#site-nav" class="si-skip">Portfolio ↓</a>
           <a href="pt.html" hreflang="pt-BR" lang="pt-BR" class="si-skip language-switch" aria-label="Ler em português">PT</a>
         </div>
-      </div>
-
+      </header>
       <div class="si-stage">
-        <div class="si-beat is-active" data-si="0">
+        <div class="si-beat is-active" data-si="0" id="lead-0">
+          <div class="si-bg-layer" data-bg="0"><picture><source media="(max-width: 600px)" srcset="images/intro-pau-brasil-mobile.webp"><img src="images/intro-pau-brasil.webp" alt="" fetchpriority="high"></picture></div>
+          <div class="si-copy">
           <div class="si-kicker">Piauí · OCCRP</div>
           <h1 class="si-h">A <span class="si-u">classical violin bow</span> in London can be made from a tree cut inside a <span class="si-u">protected park</span> in Bahia, in northeastern Brazil.</h1>
           <p class="si-p">Forensic tests on confiscated brazilwood showed it came from Pau Brasil National Park. I traced how endangered timber crosses borders into <a href="https://www.occrp.org/en/investigations/a-world-heritage-site-under-attack-in-brazil" target="_blank" rel="noopener">classical music</a> (<a href="https://piaui.folha.uol.com.br/um-parque-no-coracao-do-contrabando-de-pau-brasil/" target="_blank" rel="noopener">Piauí</a>).</p>
+          <a class="si-read" href="https://www.occrp.org/en/investigations/a-world-heritage-site-under-attack-in-brazil">Read story <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
 
-        <div class="si-beat" data-si="1">
+        <div class="si-beat" data-si="1" id="lead-1">
+          <div class="si-bg-layer" data-bg="1"><img src="images/intro-epstein-doj.webp" alt="" fetchpriority="low" decoding="async"></div>
+          <div class="si-copy">
           <div class="si-kicker">BBC News Brasil</div>
           <h2 class="si-h"><span class="si-u">Epstein’s international network</span> had a <span class="si-u">Brazilian pipeline</span>.</h2>
           <p class="si-p">I wrote scrapers to search millions of US files and uncovered how Jeffrey Epstein’s international operation recruited young women in Brazil—through scouts, fashion contests, and financial dependency. The <a href="https://www.bbc.com/news/articles/cr4576v66kno" target="_blank" rel="noopener">nine-part BBC series</a> triggered a <a href="https://www.bbc.com/portuguese/articles/cp817772k2go" target="_blank" rel="noopener">federal investigation</a> and was cited twice by the <a href="https://oversight.house.gov/wp-content/uploads/2026/11/A-Review-of-the-Federal-Governments-Mishandling-of-the-Jeffrey-Epstein-and-Ghislaine-Maxwell-Criminal-Investigations_OGR-Maj-Report.pdf#page=101" target="_blank" rel="noopener">U.S. House Oversight Committee</a>.</p>
+          <a class="si-read" href="https://www.bbc.com/news/articles/cr4576v66kno">Read story <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
 
-        <div class="si-beat" data-si="2">
+        <div class="si-beat" data-si="2" id="lead-2">
+          <div class="si-bg-layer" data-bg="2"><img src="images/intro-copied-bill.webp" alt="" fetchpriority="low" decoding="async"></div>
+          <div class="si-copy">
           <div class="si-kicker">BBC News Brasil</div>
           <h2 class="si-h">São Paulo’s most-voted state deputy <span class="si-u">copied bills from other lawmakers</span>—and even got the <span class="si-u">wrong city’s name</span>.</h2>
           <p class="si-p">Comparing Eduarda Campopiano’s 20 original city-council proposals against other legislatures turned up <a href="https://www.bbc.com/portuguese/articles/crwyd10307kjo" target="_blank" rel="noopener">matching passages in at least 14</a>—including another municipality’s name and a stray ChatGPT link (<a href="https://www.bbc.com/portuguese/articles/cmpqg93exw53o" target="_blank" rel="noopener">video</a>).</p>
+          <a class="si-read" href="https://www.bbc.com/portuguese/articles/crwyd10307kjo">Read story <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
 
-        <div class="si-beat" data-si="3">
+        <div class="si-beat" data-si="3" id="lead-3">
+          <div class="si-bg-layer" data-bg="3"><img src="images/intro-quarry-labor.jpg" alt="" fetchpriority="low" decoding="async"></div>
+          <div class="si-copy">
           <div class="si-kicker">BBC News Brasil</div>
           <h2 class="si-h">Sidewalks built with <span class="si-u">public money</span> across Brazilian states used stones from <span class="si-u">modern slave labor</span>.</h2>
           <p class="si-p">I traced how a <a href="https://www.bbc.com/portuguese/articles/c1drv0wkr9ro" target="_blank" rel="noopener">secret budget amendment</a> supported by Chamber President Hugo Motta funded public paving using stones extracted by workers subjected to slave-like conditions in quarries.</p>
+          <a class="si-read" href="https://www.bbc.com/portuguese/articles/c1drv0wkr9ro">Read story <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
 
-        <div class="si-beat" data-si="4">
+        <div class="si-beat" data-si="4" id="lead-4">
+          <div class="si-bg-layer" data-bg="4"><img src="images/ai_fake_doctors_youtube.webp" alt="" fetchpriority="low" decoding="async"></div>
+          <div class="si-copy">
           <div class="si-kicker">BBC News Brasil</div>
           <h2 class="si-h">Thousands of elderly Brazilians follow a <span class="si-u">popular YouTube doctor</span>. He was <span class="si-u">generated by AI</span>.</h2>
           <p class="si-p">I mapped the <a href="https://www.bbc.com/portuguese/articles/cz0j8lp5xmvo" target="_blank" rel="noopener">global underground industry</a> of fake AI-generated doctors giving medical advice online. After the first BBC report, a real physician recognized his own cloned face and <a href="https://www.bbc.com/portuguese/articles/cn4ddgl7vkno" target="_blank" rel="noopener">went to the police</a>. <a href="https://www.bbc.com/portuguese/articles/ckd686n19dx2o" target="_blank" rel="noopener">Channels were taken down</a> and the story ran in more than eight languages.</p>
+          <a class="si-read" href="https://www.bbc.com/portuguese/articles/cz0j8lp5xmvo">Read story <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
 
-      <div class="si-foot">
-        <div class="si-bar"><i id="siBarFill"></i></div>
-        <span class="si-scroll-cue">
-          <span class="si-mouse" aria-hidden="true"><i></i></span>
-          <span class="si-finger" aria-hidden="true"><i></i></span>
-          <span>scroll ↓</span>
-        </span>
+      <div class="si-foot" role="group" aria-label="Investigations">
+        <button aria-controls="lead-0" type="button"><span>01</span> Brazilwood</button>
+        <button aria-controls="lead-1" type="button"><span>02</span> Epstein in Brazil</button>
+        <button aria-controls="lead-2" type="button"><span>03</span> Copied bills</button>
+        <button aria-controls="lead-3" type="button"><span>04</span> Quarries</button>
+        <button aria-controls="lead-4" type="button"><span>05</span> AI doctors</button>
+        <button type="button" class="si-next">Scroll to continue ↓</button>
       </div>
     </div>
   </section>
@@ -1882,58 +1679,7 @@
     });
   })();
   </script>
-  <script id="story-intro-js">
-    (function () {
-      const intro = document.getElementById('story-intro');
-      if (!intro) return;
-      const beats = Array.from(intro.querySelectorAll('.si-beat'));
-      const bgs = Array.from(intro.querySelectorAll('.si-bg-layer'));
-      const bar = document.getElementById('siBarFill');
-      const total = beats.length;
-      let rafId = 0;
-
-      function smoothstep(edge0, edge1, x) {
-        const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
-        return t * t * (3 - 2 * t);
-      }
-
-      function render() {
-        rafId = 0;
-        const rect = intro.getBoundingClientRect();
-        document.body.classList.toggle('in-story-intro', rect.bottom > 80);
-        const scrollable = Math.max(1, intro.offsetHeight - window.innerHeight);
-        const p = Math.min(1, Math.max(0, -rect.top / scrollable));
-        const pos = p * (total - 1);
-
-        if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
-
-        beats.forEach((b, i) => {
-          const dist = pos - i;
-          const abs = Math.abs(dist);
-          // Hold solid opacity=1 for abs <= 0.28, smoothly fade to 0 by abs = 0.47 (zero overlap between adjacent texts)
-          const op = abs <= 0.28 ? 1 : (abs >= 0.47 ? 0 : 1 - smoothstep(0.28, 0.47, abs));
-          const shift = abs <= 0.28 ? 0 : -Math.sign(dist) * smoothstep(0.28, 0.47, abs) * 20;
-          b.style.opacity = op.toFixed(3);
-          b.style.visibility = op > 0.01 ? 'visible' : 'hidden';
-          b.style.transform = 'translate3d(0,' + shift.toFixed(1) + 'px,0)';
-          b.classList.toggle('is-active', abs < 0.45);
-          if (bgs[i]) {
-            const bgOp = 1 - smoothstep(0.15, 0.85, abs);
-            bgs[i].style.opacity = bgOp.toFixed(3);
-            bgs[i].style.transform = 'scale(' + (1.02 + Math.min(abs, 1) * 0.03).toFixed(3) + ')';
-          }
-        });
-      }
-
-      function onScroll() {
-        if (!rafId) rafId = requestAnimationFrame(render);
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      render();
-    })();
-  </script>
+  <script src="/portfolio-cover.js"></script>
   <script id="show-more-js">
     (function () {
       const configs = [
