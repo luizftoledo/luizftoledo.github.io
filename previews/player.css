@@ -52,3 +52,12 @@ body:has(.film-dialog[open]){overflow:hidden}
 .film a:hover h4{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.bbc-search-grid.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.bbc-search-grid.wide{grid-template-columns:1fr}.bbc-search-grid.portrait .film h4{font-size:14px}}
+.shots{position:absolute;inset:0;visibility:hidden;pointer-events:none}
+.cycling:not(.streaming) .shots{visibility:visible}
+.cycling:not(.streaming) .shots img{animation:film-frames 6s infinite;opacity:0}
+.cycling:not(.streaming) .shots img:first-child{animation-delay:-4s}
+.cycling:not(.streaming) .shots img:nth-child(2){animation-delay:-2s}
+.cycling:not(.streaming) .shots:after{content:"Video stills";position:absolute;top:9px;left:8px;background:#111c;color:#fff;padding:5px 7px;font:500 11px var(--sans)}
+:lang(pt) .cycling:not(.streaming) .shots:after{content:"Quadros do vídeo"}
+.cycling:not(.streaming) .screen:after{display:none}
+@keyframes film-frames{0%,32%{opacity:1}36%,96%{opacity:0}100%{opacity:1}}

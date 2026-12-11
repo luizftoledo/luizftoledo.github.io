@@ -16,7 +16,7 @@
     link.onclick = e => {
       if(e.ctrlKey || e.metaKey || e.shiftKey || !dialog.showModal) return;
       e.preventDefault();
-      stop();
+      stopAll();
       const player = document.createElement('iframe');
       const url = new URL('https://www.youtube.com/embed/' + link.dataset.youtube);
       url.searchParams.set('autoplay','1');
@@ -33,13 +33,15 @@
       dialog.showModal();
     };
   });
-  let current, preferred, paused = false, manual = false;
+  let current, preferred;
   const visible = new Set();
-  const label = on => on ? (pt?'Pausar prévia':'Pause preview') : (pt?'Reproduzir prévia':'Play preview');
+  const paused = new Set();
+  const manual = new Set();
+  const blocked = new Set();
   function state(card, on) {
     const button = card.querySelector('button');
     button.classList.toggle('playing',on);
-    button.ariaLabel = button.title = label(on);
+    button.ariaLabel = button.title = on ? (pt?'Pausar prévia':'Pause preview') : (pt?'Reproduzir prévia':'Play preview');
   }
   let cleanup, api;
   function loadPlayer() {
@@ -60,12 +62,9 @@
     let player, timer, closed = false;
     function fallback() {
       if (closed) return;
-      card.classList.add('poster-only');
-      visible.delete(card);
-      observer.unobserve(card.querySelector('.screen'));
-      if (preferred === card) preferred = null;
+      blocked.add(card);
+      if (!card.querySelector('.shots')) card.classList.add('poster-only');
       stop();
-      manual = false;
       choose();
     }
     const timeout = setTimeout(fallback,6500);
@@ -76,6 +75,7 @@
       player?.destroy();
       box.replaceChildren();
       box.style.visibility = 'hidden';
+      card.classList.remove('streaming');
       bar.style.transform = 'scaleX(0)';
     };
     loadPlayer().then(() => {
@@ -98,6 +98,7 @@
             clearTimeout(timeout);
             state(card,true);
             box.style.visibility = 'visible';
+            card.classList.add('streaming');
             timer = setInterval(() => {
               const time = player.getCurrentTime() - start;
               if (time >= 8) return advance(card);
@@ -110,55 +111,76 @@
   }
   function advance(card) {
     if (current !== card) return;
-    const group = films.filter(f => visible.has(f));
-    const following = group[(group.indexOf(card)+1)%group.length];
     stop();
+    // Rotate the single YouTube player between the visible embeds.
+    visible.delete(card);
+    visible.add(card);
     preferred = null;
-    if (manual || (following === card && !card.querySelector('video'))) {
-      paused = manual;
-      manual = false;
-      return;
-    }
-    play(following);
+    choose();
   }
   function stop() {
     if (!current) return;
     const card = current;
     current = null;
-    card.querySelector('video')?.pause();
     cleanup?.();
     cleanup = null;
+    state(card,card.classList.contains("cycling"));
+  }
+  function halt(card) {
+    if (current === card) stop();
+    card.querySelector('video')?.pause();
+    card.classList.remove('cycling');
     state(card,false);
   }
-  function play(card) {
-    if (current === card) return;
+  function stopAll() {
+    visible.forEach(halt);
     stop();
-    if (!card || document.hidden || dialog.open) return;
-    const video = card.querySelector('video');
-    current = card;
-    if (!video) return stream(card);
-    if (!video.src) video.src = video.dataset.file;
-    video.muted = true;
-    video.play().catch(() => { if (current === card && video.paused) stop(); });
   }
   function choose() {
-    if (paused || document.hidden || dialog.open || (!manual && (motion.matches || navigator.connection?.saveData))) return stop();
-    if (preferred && visible.has(preferred)) return play(preferred);
-    if (current && visible.has(current)) return;
-    play(films.find(f => visible.has(f)));
+    if (document.hidden || dialog.open) return stopAll();
+    const auto = !motion.matches && !navigator.connection?.saveData;
+    const streams = [];
+    for (const card of visible) {
+      if (paused.has(card) || !(auto || manual.has(card))) {
+        halt(card);
+        continue;
+      }
+      const video = card.querySelector('video');
+      if (video) {
+        if (!video.src) video.src = video.dataset.file;
+        if (video.paused && !video.error) {
+          video.muted = true;
+          video.play().catch(() => { if (video.paused) state(card,false); });
+        }
+        continue;
+      }
+      if (card.querySelector('.shots')) {
+        card.classList.add('cycling');
+        state(card,true);
+      }
+      if (!blocked.has(card)) streams.push(card);
+    }
+    const next = streams.includes(preferred) ? preferred : streams.includes(current) ? current : streams[0];
+    if (next === current) return;
+    stop();
+    if (next) {
+      current = next;
+      stream(next);
+    }
   }
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       const card = entry.target.closest('.film');
-      if (card.classList.contains('poster-only')) continue;
-      if(entry.intersectionRatio >= .62) visible.add(card);
+      if (entry.intersectionRatio >= .35) visible.add(card);
       else {
         visible.delete(card);
-        if (card === preferred) {preferred = null; manual = false;}
+        manual.delete(card);
+        if (card === preferred) preferred = null;
+        halt(card);
       }
     }
     choose();
-  }, {threshold:[0,.62,1]});
+  }, {threshold:[0,.35,1]});
   films.forEach(card => {
     const v = card.querySelector('video');
     const control = document.createElement('button');
@@ -167,27 +189,33 @@
     card.append(control);
     state(card,false);
     control.onclick = () => {
-      paused = current === card;
-      if (paused) return stop();
-      preferred = card;
-      manual = true;
-      play(card);
+      if (control.classList.contains('playing')) {
+        paused.add(card);
+        manual.delete(card);
+        halt(card);
+      } else {
+        paused.delete(card);
+        manual.add(card);
+        preferred = card;
+        visible.add(card);
+      }
+      choose();
     };
     function prefer() {
-      if (!paused && visible.has(card)) {preferred = card; choose();}
+      if (!paused.has(card) && visible.has(card)) {preferred = card; choose();}
     }
     card.querySelector('a').addEventListener('focus', prefer);
-    card.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse') prefer(); });
+    card.addEventListener('pointerenter', e => {if(e.pointerType==='mouse') prefer();});
     observer.observe(card.querySelector('.screen'));
     if (!v) return;
+    v.loop = true;
     v.onplaying = () => {
-      if (current !== card) return v.pause();
+      if (!visible.has(card) || paused.has(card) || dialog.open || document.hidden) return v.pause();
       state(card,true);
       card.classList.add('started');
     };
     const bar = card.querySelector('.elapsed');
-    v.ontimeupdate = () => { if (v.duration) bar.style.transform = 'scaleX(' + v.currentTime/v.duration + ')'; };
-    v.onended = () => advance(card);
+    v.ontimeupdate = () => {if (v.duration) bar.style.transform = 'scaleX(' + v.currentTime/v.duration + ')';};
   });
   document.addEventListener('visibilitychange',choose);
   motion.addEventListener('change',choose);
