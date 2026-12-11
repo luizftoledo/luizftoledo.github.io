@@ -393,3 +393,15 @@ html #newsroom .nr-panel h3, html #newsroom .nr-items b { font-family: var(--ser
   .portfolio-recognition p { grid-column: 2; }
   .portfolio-recognition p + p { border-inline-start: 0; padding-inline-start: 0; }
 }
+
+#doctors-preview { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#161616; }
+.ai-doctors-image figcaption {display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px}
+.ai-doctors-image button {cursor:pointer; font:inherit; color:inherit; padding:0; border:none; background:none; text-decoration:underline; text-underline-offset:3px}
+.prize-cup {position:relative;display:inline-block;filter:drop-shadow(0 0 3px #edb32142)}
+.prize-cup::after {content:"";position:absolute;top:0;right:-.13em;width:.54em;aspect-ratio:1;background:#ffbc20;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);transform:scale(.66)}
+@media (prefers-reduced-motion:no-preference) {
+ .prize-cup::after {animation:award-glint 5.4s ease-in-out infinite}
+ li:nth-child(odd) .prize-cup::after {animation-delay:-1.8s}
+ li:hover .prize-cup {filter:drop-shadow(0 0 4px #f0b41490)}
+ @keyframes award-glint {0%,76%,100% {opacity:0;transform:scale(.24) rotate(0)} 87% {opacity:1;transform:scale(1.2) rotate(45deg)}}
+}

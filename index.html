@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     crossorigin="anonymous" referrerpolicy="no-referrer">
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
-  <link id="editorial-theme" data-palette="warm" rel="stylesheet" href="style.site.css?v=20261211-recognition">
+  <link id="editorial-theme" data-palette="warm" rel="stylesheet" href="style.site.css?v=20261211-preview">
 
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="newsroom.css?v=20261129-3d-link">
@@ -655,7 +655,27 @@
         </div>
 
         <div class="ai-doctors-sequence" data-reveal>
-          <figure class="ai-doctors-image"><img src="images/medicos-ia-canal.webp" alt="A YouTube video showing a channel featuring an AI-generated doctor" loading="lazy"><figcaption>YouTube screenshot</figcaption></figure>
+          <figure class="ai-doctors-image">
+            <video id="doctors-preview" muted loop playsinline preload="none" poster="images/doctors-preview.jpg" width="640" height="360" aria-label="Two AI-generated presenters posing as doctors" src="3d-portfolio/clips/doctors.mp4"></video>
+            <figcaption>AI-generated doctors in videos examined by BBC News Brasil. <button type="button" aria-controls="doctors-preview">Play preview</button></figcaption>
+          </figure>
+          <script>
+          (() => {
+            const v = document.getElementById('doctors-preview'), b = v.parentNode.querySelector('button');
+            const motion = matchMedia('(prefers-reduced-motion: reduce)');
+            let visible = false, enabled = !motion.matches;
+            function sync() {
+              if (visible && enabled && !document.hidden) v.play().catch(() => {});
+              else v.pause();
+            }
+            v.onplaying = () => b.textContent = 'Pause preview';
+            v.onpause = () => b.textContent = 'Play preview';
+            b.onclick = () => { enabled = v.paused; sync(); };
+            motion.onchange = () => { enabled = !motion.matches; sync(); };
+            document.addEventListener('visibilitychange', sync);
+            new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(v);
+          })();
+          </script>
           <article class="ai-sequence-item">
             <div class="tags"><span class="tag">BBC News Brasil · Part 1</span></div>
             <h3>The global underground industry of fake AI doctors</h3>
@@ -928,22 +948,22 @@
             <span class="award-title">The Globies 2026 · Outstanding Journalism</span>
             <p class="award-source" style="margin: 0;">The Globies are the BBC World Service’s internal awards, recognising the work of its teams around the world. BBC News Brasil’s investigative series on Jeffrey Epstein’s links to Brazil was one of five finalists in Outstanding Journalism.</p>
           </li>
-          <li><span class="award-year">2024</span><span class="award-status winner">🏆 Winner</span><span
+          <li><span class="award-year">2024</span><span class="award-status winner"><span class="prize-cup" aria-hidden="true">🏆</span> Winner</span><span
               class="award-title">Prêmio Gabo 2024 – coverage with InfoAmazonia and Datafixers.org</span><span
               class="award-source">Fundación Gabo</span></li>
           <li class="shortlist"><span class="award-year">2024</span><span
               class="award-status shortlist">Shortlist</span><span class="award-title">Sigma Awards</span><span
               class="award-source">Sigma Awards</span></li>
-          <li><span class="award-year">2023</span><span class="award-status winner">🏆 Winner</span><span
+          <li><span class="award-year">2023</span><span class="award-status winner"><span class="prize-cup" aria-hidden="true">🏆</span> Winner</span><span
               class="award-title">Prêmio Claudio Weber Abramo – Categoria Dados Abertos</span><span
               class="award-source">Escola de Dados/Open Knowledge Brasil</span></li>
-          <li><span class="award-year">2023</span><span class="award-status winner">🏆 Winner</span><span
+          <li><span class="award-year">2023</span><span class="award-status winner"><span class="prize-cup" aria-hidden="true">🏆</span> Winner</span><span
               class="award-title">Prêmio Claudio Weber Abramo – Categoria Investigação</span><span
               class="award-source">Escola de Dados/Open Knowledge Brasil</span></li>
           <li class="shortlist"><span class="award-year">2023</span><span
               class="award-status shortlist">Shortlist</span><span class="award-title">Premio Roche 2023</span><span
               class="award-source">Premio Roche</span></li>
-          <li><span class="award-year">2022</span><span class="award-status winner">🏆 Winner</span><span
+          <li><span class="award-year">2022</span><span class="award-status winner"><span class="prize-cup" aria-hidden="true">🏆</span> Winner</span><span
               class="award-title">Prêmio Transparência e Fiscalização Pública – Câmara dos Deputados (with Fiquem
               Sabendo)</span><span class="award-source">Câmara dos Deputados</span></li>
           <li class="shortlist"><span class="award-year">2022</span><span
@@ -971,7 +991,7 @@
               class="award-status shortlist">Shortlist</span><span class="award-title">Sigma Awards 2021 – Chloroquine
               and
               the Brazilian Army</span><span class="award-source">Sigma Awards</span></li>
-          <li><span class="award-year">2021</span><span class="award-status winner">🏆 Winner</span><span
+          <li><span class="award-year">2021</span><span class="award-status winner"><span class="prize-cup" aria-hidden="true">🏆</span> Winner</span><span
               class="award-title">Jornalismo Mosca 2021 – Solteiragate</span><span class="award-source">Jornalismo
               Mosca</span></li>
           <li class="shortlist"><span class="award-year">2021</span><span
@@ -981,10 +1001,10 @@
           <li class="shortlist"><span class="award-year">2019</span><span
               class="award-status shortlist">Shortlist</span><span class="award-title">Sigma Awards 2019 – Personal
               portfolio</span><span class="award-source">Sigma Awards</span></li>
-          <li><span class="award-year">2019</span><span class="award-status winner">🏆 Winner</span><span
+          <li><span class="award-year">2019</span><span class="award-status winner"><span class="prize-cup" aria-hidden="true">🏆</span> Winner</span><span
               class="award-title">Prêmio Claudio Weber Abramo 2019 – Newsletter Don’t “LAI” to me</span><span
               class="award-source">Transparência Brasil</span></li>
-          <li><span class="award-year">2018</span><span class="award-status winner">🏆 Winner</span><span
+          <li><span class="award-year">2018</span><span class="award-status winner"><span class="prize-cup" aria-hidden="true">🏆</span> Winner</span><span
               class="award-title">Prêmio Estado de Jornalismo 2018 (Categoria Reportagem, 2nd place) – A rede
               bolsonarista
               de desinformação</span><span class="award-source">Estado de São Paulo</span></li>
@@ -992,19 +1012,19 @@
               class="award-status shortlist">Shortlist</span><span class="award-title">Premio ANPR 2018 – Fraude em
               cotas
               raciais</span><span class="award-source">ANPR</span></li>
-          <li><span class="award-year">2018</span><span class="award-status winner">🏆 Winner</span><span
+          <li><span class="award-year">2018</span><span class="award-status winner"><span class="prize-cup" aria-hidden="true">🏆</span> Winner</span><span
               class="award-title">Prêmio Estado de Jornalismo 2018 (Categoria Serviço) – Estadão Verifica</span><span
               class="award-source">Estado de São Paulo</span></li>
-          <li><span class="award-year">2017</span><span class="award-status winner">🏆 Winner</span><span
+          <li><span class="award-year">2017</span><span class="award-status winner"><span class="prize-cup" aria-hidden="true">🏆</span> Winner</span><span
               class="award-title">Prêmio Estado de Jornalismo 2017 (Categoria Reportagem, 2nd place) – Fraude em
               transparência em SP</span><span class="award-source">Estado de São Paulo</span></li>
-          <li><span class="award-year">2017</span><span class="award-status winner">🏆 Winner</span><span
+          <li><span class="award-year">2017</span><span class="award-status winner"><span class="prize-cup" aria-hidden="true">🏆</span> Winner</span><span
               class="award-title">Prêmio Estado de Jornalismo 2017 (Categoria Reportagem, 3rd place) – Internações
               psiquiátricas (série)</span><span class="award-source">Estado de São Paulo</span></li>
-          <li><span class="award-year">2017</span><span class="award-status winner">🏆 Winner</span><span
+          <li><span class="award-year">2017</span><span class="award-status winner"><span class="prize-cup" aria-hidden="true">🏆</span> Winner</span><span
               class="award-title">Premio ANPR 2017 – Denunciando uma rede de pornografia infantil</span><span
               class="award-source">ANPR</span></li>
-          <li><span class="award-year">2016</span><span class="award-status winner">🏆 Winner</span><span
+          <li><span class="award-year">2016</span><span class="award-status winner"><span class="prize-cup" aria-hidden="true">🏆</span> Winner</span><span
               class="award-title">Premio Allianz Ayrton Senna 2016 – O fechamento de escolas em SP</span>
             <img class="poke-secret-trigger" data-poke-trigger="true" src="pokeball_secret.png" alt="Hidden secret"
               role="button" tabindex="0"
@@ -1013,7 +1033,7 @@
             <span class="award-source">Instituto Ayrton Senna</span>
           </li>
           <li id="secretAwardLi" style="cursor: pointer; transition: all 0.2s;"><span
-              class="award-year">2011</span><span class="award-status winner">🏆 Winner</span><span
+              class="award-year">2011</span><span class="award-status winner"><span class="prize-cup" aria-hidden="true">🏆</span> Winner</span><span
               class="award-title">Premio ASU/Schaeffer 2011 – A história
               da mulher que adotou seis crianças</span><span class="award-source">ASU/Schaeffer</span></li>
         </ul>
