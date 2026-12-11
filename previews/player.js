@@ -1,5 +1,5 @@
 (() => {
-  const section = document.querySelector('#short-videos');
+  const section = document.querySelector('main');
   const films = [...section.querySelectorAll('.film')];
   if (!films.length) return;
   const pt = document.documentElement.lang.startsWith('pt');
@@ -22,12 +22,13 @@
       url.searchParams.set('autoplay','1');
       url.searchParams.set('rel','0');
       player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      player.title = link.querySelector('h4')?.textContent || link.textContent.trim() || 'YouTube';
+      player.title = link.ariaLabel || link.querySelector('h4')?.textContent || link.textContent.trim() || 'YouTube';
       player.src = url;
       dialog.setAttribute('aria-label',player.title);
       const original = dialog.querySelector('a');
       original.href = link.href;
       original.textContent = pt ? 'Abrir no YouTube ↗' : 'Open on YouTube ↗';
+      dialog.classList.toggle('portrait',!!link.closest('.vertical'));
       dialog.append(player);
       dialog.showModal();
     };
@@ -40,11 +41,93 @@
     button.classList.toggle('playing',on);
     button.ariaLabel = button.title = label(on);
   }
+  let cleanup, api;
+  function loadPlayer() {
+    if (window.YT?.Player) return Promise.resolve();
+    return api ||= new Promise((resolve,reject) => {
+      window.onYouTubeIframeAPIReady = resolve;
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.onerror = reject;
+      document.head.append(script);
+    });
+  }
+  function stream(card) {
+    const box = card.querySelector('.stream');
+    const [videoId, query] = card.querySelector('a').dataset.youtube.split('?');
+    const start = Number(new URLSearchParams(query).get('start'));
+    const bar = card.querySelector('.elapsed');
+    let player, timer, closed = false;
+    function fallback() {
+      if (closed) return;
+      card.classList.add('poster-only');
+      visible.delete(card);
+      observer.unobserve(card.querySelector('.screen'));
+      if (preferred === card) preferred = null;
+      stop();
+      manual = false;
+      choose();
+    }
+    const timeout = setTimeout(fallback,6500);
+    cleanup = () => {
+      closed = true;
+      clearTimeout(timeout);
+      clearInterval(timer);
+      player?.destroy();
+      box.replaceChildren();
+      box.style.visibility = 'hidden';
+      bar.style.transform = 'scaleX(0)';
+    };
+    loadPlayer().then(() => {
+      if (closed) return;
+      const target = document.createElement('div');
+      box.append(target);
+      player = new YT.Player(target, {
+        videoId, playerVars:{start,controls:0,playsinline:1,mute:1,rel:0},
+        events:{
+          onReady(e) {
+            if (closed) return;
+            e.target.mute();
+            e.target.playVideo();
+          },
+          onError:fallback, onAutoplayBlocked:fallback,
+          onStateChange(e) {
+            if (closed) return;
+            if (e.data === 0) return advance(card);
+            if (e.data !== 1 || timer) return;
+            clearTimeout(timeout);
+            state(card,true);
+            box.style.visibility = 'visible';
+            timer = setInterval(() => {
+              const time = player.getCurrentTime() - start;
+              if (time >= 8) return advance(card);
+              bar.style.transform = 'scaleX(' + Math.max(0,time/8) + ')';
+            },160);
+          }
+        }
+      });
+    }).catch(fallback);
+  }
+  function advance(card) {
+    if (current !== card) return;
+    const group = films.filter(f => visible.has(f));
+    const following = group[(group.indexOf(card)+1)%group.length];
+    stop();
+    preferred = null;
+    if (manual || (following === card && !card.querySelector('video'))) {
+      paused = manual;
+      manual = false;
+      return;
+    }
+    play(following);
+  }
   function stop() {
     if (!current) return;
     const card = current;
     current = null;
-    card.querySelector('video').pause();
+    card.querySelector('video')?.pause();
+    cleanup?.();
+    cleanup = null;
     state(card,false);
   }
   function play(card) {
@@ -53,6 +136,7 @@
     if (!card || document.hidden || dialog.open) return;
     const video = card.querySelector('video');
     current = card;
+    if (!video) return stream(card);
     if (!video.src) video.src = video.dataset.file;
     video.muted = true;
     video.play().catch(() => { if (current === card && video.paused) stop(); });
@@ -66,6 +150,7 @@
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       const card = entry.target.closest('.film');
+      if (card.classList.contains('poster-only')) continue;
       if(entry.intersectionRatio >= .62) visible.add(card);
       else {
         visible.delete(card);
@@ -93,6 +178,8 @@
     }
     card.querySelector('a').addEventListener('focus', prefer);
     card.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse') prefer(); });
+    observer.observe(card.querySelector('.screen'));
+    if (!v) return;
     v.onplaying = () => {
       if (current !== card) return v.pause();
       state(card,true);
@@ -100,16 +187,7 @@
     };
     const bar = card.querySelector('.elapsed');
     v.ontimeupdate = () => { if (v.duration) bar.style.transform = 'scaleX(' + v.currentTime/v.duration + ')'; };
-    v.onended = () => {
-      if (current !== card) return;
-      const group = films.filter(f => visible.has(f));
-      const following = group[(group.indexOf(card)+1)%group.length];
-      stop();
-      if (manual) {paused = true; return;}
-      preferred = null;
-      play(following);
-    };
-    observer.observe(card.querySelector('.screen'));
+    v.onended = () => advance(card);
   });
   document.addEventListener('visibilitychange',choose);
   motion.addEventListener('change',choose);
