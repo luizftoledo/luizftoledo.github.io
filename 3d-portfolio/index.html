@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-DxO_v0PU.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B99lk9Qd.css">
+  <script type="module" crossorigin src="./assets/index-b9PlJrKl.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CSrFINRM.css">
 </head>
 <body>
   <div id="canvas-wrap"></div>
@@ -38,7 +38,14 @@
     <a class="action-btn editorial-panel standard-portfolio" id="standard-portfolio" href="../#newsroom">Standard portfolio</a>
   </header>
 
+  <aside id="guide" aria-labelledby="guide-heading" hidden>
+    <button class="dismiss" type="button">×</button>
+    <h2 id="guide-heading"></h2><p></p>
+    <nav></nav>
+    <footer><button class="more" type="button"></button><button class="switch" type="button"></button></footer>
+  </aside>
   <nav id="scene-controls" aria-label="Portfolio and scene controls">
+    <button id="sections" class="action-btn editorial-panel" aria-expanded="true" aria-controls="guide" hidden></button>
     <a class="action-btn editorial-panel" id="btn-open-resume" href="../resume.html">View CV</a>
     <button type="button" class="action-btn editorial-panel" id="btn-ambient-sound" aria-label="Ambient sound" aria-pressed="false" hidden>Sound</button>
     <details id="scene-options" hidden>
@@ -49,6 +56,7 @@
         <button type="button" class="action-btn" id="btn-scene-quality">Graphics: Auto</button>
         <button type="button" class="action-btn" id="btn-open-archive">Reporting archive</button>
         <button type="button" class="action-btn lang-btn" id="btn-lang">Português</button>
+        <small class="credit"><a href="https://commons.wikimedia.org/wiki/File:London_panorama_at_sunset.jpg" target="_blank" rel="noopener">London panorama at sunset</a> · lumiDkrof, 2009 · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a> (resized, cropped)</small>
       </div>
     </details>
   </nav>
