@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>if(new URLSearchParams(location.search).get('lang')==='pt')document.documentElement.lang='pt-BR'</script>
+  <link rel="preload" as="image" href="./assets/studio-B31s2k2W.webp">
   <title>Luiz Fernando Toledo | 3D portfolio</title>
   <meta name="description" content="Explore Luiz Fernando Toledo’s interactive journalism portfolio and curriculum vitae." />
   <link rel="canonical" href="https://luizftoledo.github.io/3d-portfolio/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-BiOeuqAb.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CSrFINRM.css">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <script type="module" crossorigin src="./assets/index-D4kF0mCP.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DOSo1px0.css">
 </head>
 <body>
   <div id="canvas-wrap"></div>
@@ -19,15 +21,40 @@
   <div id="hotspot-layer" aria-label="Portfolio sections"></div>
 
   <!-- Loading screen -->
-  <div id="loader-overlay">
-    <div class="loader-card">
-      <h2 id="loader-title">Loading the newsroom</h2>
-      <p class="loader-sub" id="loader-status" role="status">Loading the 3D scene…</p>
-      <div class="loader-bar" aria-hidden="true"><div class="loader-bar-fill" id="loader-fill"></div></div>
-      <noscript><p>Enable JavaScript to visit the 3D newsroom. The standard portfolio and CV are available above.</p></noscript>
+  <div id="loader-overlay" aria-labelledby="loader-title">
+    <div class="load-head">
+      <span class="load-mark" aria-hidden="true">LFT<span>.</span></span>
+      <a id="load-exit" href="../"><span lang="en">Standard portfolio</span><span lang="pt">Portfólio padrão</span> ↗</a>
+    </div>
+    <div class="load-copy">
+      <p class="load-category"><span lang="en">3D journalism portfolio</span><span lang="pt">Portfólio jornalístico em 3D</span></p>
+      <h2 id="loader-title">Luiz Fernando<br>Toledo</h2>
+      <div class="load-meter">
+        <div class="load-row">
+          <p id="loader-status" role="status"><span lang="en">Loading the newsroom</span><span lang="pt">Carregando a redação</span></p>
+          <span id="load-number" aria-hidden="true">0%</span>
+        </div>
+        <div class="loader-bar" role="progressbar" aria-labelledby="loader-status" aria-valuenow="0"><div id="loader-fill"></div></div>
+        <button type="button" id="load-retry" onclick="location.reload()"><span lang="en">Try again</span><span lang="pt">Tentar novamente</span></button>
+      </div>
+      <noscript>Enable JavaScript to visit the 3D newsroom.</noscript>
+    </div>
+    <div class="load-cities">
+      <span><span lang="en">London</span><span lang="pt">Londres</span> <time data-zone="Europe/London"></time></span>
+      <span><span lang="en">New York</span><span lang="pt">Nova York</span> <time data-zone="America/New_York"></time></span>
+      <span>São Paulo <time data-zone="America/Sao_Paulo"></time></span>
     </div>
   </div>
-
+  <script>
+    if(document.documentElement.lang==='pt-BR')document.querySelector('#load-exit').href='../pt.html';
+    const localClocks=Array.from(document.querySelectorAll('[data-zone]'),el=>{
+      const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:el.dataset.zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+      return now=>el.textContent=fmt.format(now);
+    });
+    function paintCities(){const now=new Date();localClocks.forEach(f=>f(now))}
+    paintCities();
+    const cityTimer=setInterval(()=>document.querySelector('#loader-overlay').classList.contains('hidden')?clearInterval(cityTimer):paintCities(),1000);
+  </script>
   <header id="hud-top">
     <div class="brand-block editorial-panel">
       <div class="brand-copy">
