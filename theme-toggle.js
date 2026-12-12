@@ -16,8 +16,13 @@
   var savedTheme;
   try { savedTheme = localStorage.getItem(storageKey); } catch (error) { /* storage is optional */ }
   var warmPalette = !!document.querySelector('#editorial-theme[data-palette="warm"]');
-  var theme = savedTheme === 'dark' || (warmPalette && savedTheme !== 'light') ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-site-theme', theme);
+  var theme = savedTheme === 'dark' ? 'dark' : 'light';
+  function applyTheme(value) {
+    var root = document.documentElement;
+    root.setAttribute('data-site-theme', value);
+    if (root.hasAttribute('data-theme')) root.setAttribute('data-theme', value);
+  }
+  applyTheme(theme);
   var editorialTheme = document.getElementById('editorial-theme');
   if (editorialTheme) editorialTheme.disabled = !warmPalette && theme === 'dark';
 
@@ -31,7 +36,7 @@
     document.body.appendChild(button);
 
     function render(nextTheme) {
-      document.documentElement.setAttribute('data-site-theme', nextTheme);
+      applyTheme(nextTheme);
       var isDark = nextTheme === 'dark';
       document.querySelectorAll('#editorial-theme').forEach(function (stylesheet) {
         stylesheet.disabled = !warmPalette && isDark;
