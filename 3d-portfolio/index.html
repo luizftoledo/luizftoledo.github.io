@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <script type="module" crossorigin src="./assets/index-D4kF0mCP.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DOSo1px0.css">
+  <script type="module" crossorigin src="./assets/index-C6l5fiBY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-LTvQTHr2.css">
 </head>
 <body>
   <div id="canvas-wrap"></div>
@@ -31,11 +31,12 @@
       <h2 id="loader-title">Luiz Fernando<br>Toledo</h2>
       <div class="load-meter">
         <div class="load-row">
-          <p id="loader-status" role="status"><span lang="en">Loading the newsroom</span><span lang="pt">Carregando a redação</span></p>
+          <p id="loader-status" role="status"><span lang="en">Opening the 3D portfolio</span><span lang="pt">Abrindo o portfólio em 3D</span></p>
           <span id="load-number" aria-hidden="true">0%</span>
         </div>
         <div class="loader-bar" role="progressbar" aria-labelledby="loader-status" aria-valuenow="0"><div id="loader-fill"></div></div>
-        <button type="button" id="load-retry" onclick="location.reload()"><span lang="en">Try again</span><span lang="pt">Tentar novamente</span></button>
+        <p id="load-help"><span lang="pt">A abertura está demorando. Você pode aguardar ou acessar o portfólio padrão.</span><span lang="en">This is taking longer than usual. You can wait or open the standard portfolio.</span></p>
+        <button type="button" id="load-retry" onclick="const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u)"><span lang="en">Try again</span><span lang="pt">Tentar novamente</span></button>
       </div>
       <noscript>Enable JavaScript to visit the 3D newsroom.</noscript>
     </div>
@@ -47,6 +48,16 @@
   </div>
   <script>
     if(document.documentElement.lang==='pt-BR')document.querySelector('#load-exit').href='../pt.html';
+    const screenLoader=document.querySelector('#loader-overlay');
+    setTimeout(()=>{
+      if(!screenLoader.classList.contains('hidden'))screenLoader.classList.add('load-slow');
+    },9500);
+    window.addEventListener('error',event=>{
+      if(event.target?.matches?.('script[type=module]') && !screenLoader.classList.contains('hidden')){
+        screenLoader.classList.add('load-error');
+        document.querySelector('#loader-status').textContent=document.documentElement.lang==='pt-BR'?'Falha ao baixar a aplicação 3D.':'The 3D application failed to download.';
+      }
+    },true);
     const localClocks=Array.from(document.querySelectorAll('[data-zone]'),el=>{
       const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:el.dataset.zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
       return now=>el.textContent=fmt.format(now);
