@@ -9,11 +9,11 @@
   const english = /^en(?:-|$)/i.test(document.documentElement.lang);
   const copy = english ? {
     label: 'Course in Portuguese', title: 'Applying for journalism jobs and fellowships',
-    text: 'Portfolio, CV and cover letter. Recorded class and 20 minutes with Luiz Fernando Toledo.',
+    text: 'Portfolio, CV and cover letter. Recorded class in Portuguese for R$ 180. R$ 250 includes a 20-minute one-on-one Google Meet session scheduled in advance.',
     join: 'Join the waitlist', close: 'Close', info: 'Course details', region: 'Journalism course'
   } : {
     label: 'Curso de jornalismo', title: 'Como se candidatar a vagas e bolsas em jornalismo',
-    text: 'Portfólio, currículo e carta de apresentação. Aula gravada e 20 minutos com Luiz Fernando Toledo.',
+    text: 'Portfólio, currículo e carta de apresentação. Aula gravada por R$ 180. Por R$ 250, inclui também mentoria individual de 20 minutos pelo Google Meet, com horário combinado previamente.',
     join: 'Lista de espera', close: 'Fechar', info: 'Ver o curso', region: 'Curso de jornalismo'
   };
   function dismissed() {
