@@ -75,7 +75,7 @@
   <link rel="stylesheet" href="/images/visit-metrics.css">
   <script defer src="/images/visit-metrics.js?v=2" data-measurement-id="G-Y6J66X4XZ3" data-clarity-id="zlbs1v0ote"></script>
   <link rel="stylesheet" href="/previews/player.css?v=3">
-  <script defer src="/previews/player.js?v=3"></script>
+  <script defer src="/previews/player.js?v=4"></script>
   <script defer src="scripts/course-banner.js?v=20261212b" data-portfolio></script>
 </head>
 
@@ -126,8 +126,8 @@
         <div class="si-beat si-about" data-si="5" id="lead-5">
           <div class="si-bg-layer" data-bg="5"><img src="images/luiz-fernando-toledo.jpg" alt="" decoding="async"></div>
           <div class="si-copy">
-            <h2 class="si-h">Hi, I’m Luiz Fernando Toledo.</h2>
-            <p class="si-p">These are some of the investigations I’ve worked on. In recent years, my reporting has helped launch investigations, secure convictions and recover public funds.</p>
+            <h2 class="si-h">The impact of my reporting</h2>
+            <p class="si-p">In recent years, my investigative reporting has helped prompt official inquiries, lead to convictions and recover public funds.</p>
             <a class="si-read" href="#site-nav">Explore my work <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -139,7 +139,7 @@
         <button aria-controls="lead-2" type="button">Copied bills</button>
         <button aria-controls="lead-3" type="button">Quarries</button>
         <button aria-controls="lead-4" type="button">AI doctors</button>
-        <button aria-controls="lead-5" type="button">About me</button>
+        <button aria-controls="lead-5" type="button">Impact</button>
         <button type="button" class="si-next">Next →</button>
       </div>
     </div>
@@ -646,24 +646,29 @@
 
         <div class="ai-doctors-sequence" data-reveal>
           <figure class="ai-doctors-image">
-            <video id="doctors-preview" muted loop playsinline preload="none" poster="images/doctors-preview.jpg" width="640" height="360" aria-label="Two AI-generated presenters posing as doctors" src="3d-portfolio/clips/doctors.mp4"></video>
+            <video id="doctors-preview" muted loop playsinline preload="none" poster="images/doctors-preview.jpg" width="640" height="360" aria-label="Two AI-generated presenters posing as doctors" data-file="3d-portfolio/clips/doctors.mp4"></video>
             <figcaption>AI-generated doctors in videos examined by BBC News Brasil. <button type="button" aria-controls="doctors-preview">Play preview</button></figcaption>
           </figure>
           <script>
           (() => {
             const v = document.getElementById('doctors-preview'), b = v.parentNode.querySelector('button');
             const motion = matchMedia('(prefers-reduced-motion: reduce)');
-            let visible = false, enabled = !motion.matches;
+            let visible = false, enabled = !motion.matches && !navigator.connection?.saveData, pending;
             function sync() {
-              if (visible && enabled && !document.hidden) v.play().catch(() => {});
-              else v.pause();
+              clearTimeout(pending);
+              if (!visible || !enabled || document.hidden) return v.pause();
+              pending = setTimeout(() => {
+                if (!visible || !enabled || document.hidden) return;
+                if (!v.hasAttribute('src')) v.src = v.dataset.file;
+                if (v.paused) v.play().catch(() => {});
+              }, 200);
             }
             v.onplaying = () => b.textContent = 'Pause preview';
             v.onpause = () => b.textContent = 'Play preview';
-            b.onclick = () => { enabled = v.paused; sync(); };
-            motion.onchange = () => { enabled = !motion.matches; sync(); };
+            b.onclick = () => { enabled = !enabled; sync(); };
+            motion.onchange = () => { enabled = !motion.matches && !navigator.connection?.saveData; sync(); };
             document.addEventListener('visibilitychange', sync);
-            new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(v);
+            new IntersectionObserver(([e]) => { visible = e.isIntersecting && e.intersectionRatio >= .5; sync(); }, {threshold:[0,.5]}).observe(v);
           })();
           </script>
           <article class="ai-sequence-item">
