@@ -132,3 +132,22 @@ body.in-story-intro .site-theme-toggle {visibility:hidden}
 .si-foot .si-next {flex:none;position:absolute;right:0;border:0;padding:8px 0;min-height:44px}
 @media(max-width:650px){.si-foot {justify-content:flex-start}.si-foot button[aria-controls]{flex-basis:28px}}
 body.in-story-intro #visit-notice {inset-block-end:calc(58px + env(safe-area-inset-bottom,0px))}
+
+/* Lean opening: one linked headline per investigation, plus the introduction. */
+#story-intro.pinned {height:380svh}
+.si-beat:not(.si-about) .si-h {margin-block:0}
+.si-story-link {text-decoration:none;color:inherit}
+.si-story-link:hover .si-u {text-decoration:underline;text-underline-offset:.12em}
+.si-story-link:focus-visible,.si-about .si-read:focus-visible {outline:2px solid var(--red);outline-offset:6px}
+.si-story-arrow {display:inline-block;font-size:.48em;vertical-align:.2em;color:var(--red);padding-left:.2em}
+.si-sr {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.si-about .si-h {font-size:clamp(37px,min(4.6vw,7svh),78px)}
+.si-about .si-bg-layer img {object-position:50% 34%}
+.si-about .si-p {max-width:40ch}
+@media(max-width:800px){
+  .si-beat:not(.si-about) .si-h {font-size:clamp(29px,7.1vw,43px)}
+  .si-about .si-h {font-size:clamp(28px,7.3vw,42px)}
+  .si-about .si-copy {padding-block:15px}
+}
+.si-story-link .si-u {text-decoration:underline;text-decoration-thickness:.04em;text-underline-offset:.12em;text-decoration-color:var(--red)}
+.si-foot:has([aria-controls="lead-5"][aria-pressed="true"]) .si-next:not(:focus-visible) {visibility:hidden}
