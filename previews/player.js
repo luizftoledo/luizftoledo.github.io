@@ -1,5 +1,6 @@
 (() => {
   const section = document.querySelector('main');
+  if (!section) return;
   const films = [...section.querySelectorAll('.film')];
   if (!films.length) return;
   const pt = document.documentElement.lang.startsWith('pt');
@@ -35,6 +36,8 @@
   });
   let current, preferred;
   const visible = new Set();
+  const waiting = new Map();
+  const ratio = .5;
   const paused = new Set();
   const manual = new Set();
   const blocked = new Set();
@@ -168,11 +171,24 @@
       stream(next);
     }
   }
+  function cancelWaiting(card) {
+    clearTimeout(waiting.get(card));
+    waiting.delete(card);
+  }
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       const card = entry.target.closest('.film');
-      if (entry.intersectionRatio >= .35) visible.add(card);
-      else {
+      if (entry.isIntersecting && entry.intersectionRatio >= ratio) {
+        if (visible.has(card) || waiting.has(card)) continue;
+        // A preview must remain on screen briefly; passing it during a scroll
+        // or initial layout must not start a download or playback.
+        waiting.set(card, setTimeout(() => {
+          waiting.delete(card);
+          visible.add(card);
+          choose();
+        }, 200));
+      } else {
+        cancelWaiting(card);
         visible.delete(card);
         manual.delete(card);
         if (card === preferred) preferred = null;
@@ -180,7 +196,7 @@
       }
     }
     choose();
-  }, {threshold:[0,.35,1]});
+  }, {threshold:[0,ratio]});
   films.forEach(card => {
     const v = card.querySelector('video');
     const control = document.createElement('button');
@@ -197,7 +213,6 @@
         paused.delete(card);
         manual.add(card);
         preferred = card;
-        visible.add(card);
       }
       choose();
     };
