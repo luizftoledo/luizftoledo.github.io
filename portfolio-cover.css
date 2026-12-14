@@ -147,9 +147,7 @@ body.in-story-intro #visit-notice {inset-block-end:calc(58px + env(safe-area-ins
   gap:6px;color:var(--ink);font:500 12px/1 var(--sans);white-space:nowrap;
 }
 .pinned.is-last .si-scroll-cue {visibility:hidden}
-.si-scroll-cue svg {width:23px;height:28px;flex:none;color:var(--red)}
-.si-scroll-motion {stroke:#fff;stroke-width:1.15;animation:si-wheel .72s linear infinite}
-@keyframes si-wheel {to {transform:translateY(2.5px)}}
+.si-scroll-cue svg {width:26px;height:34px;flex:none;color:var(--red)}
 @media(max-width:800px){
   .pinned .si-about {grid-template-rows:minmax(100px,44svh) minmax(0,1fr)}
   .pinned .si-about .si-copy {align-self:start}
@@ -162,7 +160,6 @@ body.in-story-intro #visit-notice {inset-block-end:calc(58px + env(safe-area-ins
 #story-intro:not(.pinned) .si-bg-layer {min-height:245px}
 #story-intro:not(.pinned) .si-copy {opacity:1;max-height:none}
 #story-intro:not(.pinned) .si-foot {display:none}
-@media(prefers-reduced-motion:reduce){.si-scroll-motion{animation:none}}
 
 /* Keep the photo and controls sticky; the captions are ordinary document scroll. */
 #story-intro.pinned {
@@ -199,7 +196,6 @@ body.in-story-intro #visit-notice {inset-block-end:calc(58px + env(safe-area-ins
   min-height:var(--si-foot-space);box-sizing:border-box;
 }
 .pinned .si-scroll-cue {inset-inline-end:var(--edge)}
-body:not(.in-story-intro) .si-scroll-motion {animation-play-state:paused}
 .si-flow {position:relative;z-index:2;pointer-events:none}
 .pinned .si-flow .si-beat {
   display:block;position:relative;height:var(--si-chapter);
