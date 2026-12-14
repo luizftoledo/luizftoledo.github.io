@@ -98,21 +98,16 @@ body.in-story-intro .site-theme-toggle {visibility:hidden}
 @media(min-width:801px){
  .si-copy {padding-top:64px}
 }
-.portfolio-recognition-inner {max-width:1600px;grid-template-columns:minmax(285px,1fr) auto minmax(0,390px) minmax(0,330px);gap:18px;padding-block:22px}
-.portfolio-recognition .si-name {color:var(--ink)}
-.portfolio-recognition .si-name div span {color:var(--muted)}
-@media(max-width:1040px){
- .portfolio-recognition-inner {grid-template-columns:minmax(270px,1fr) auto minmax(0,1.6fr);gap:10px 16px}
- .portfolio-recognition .si-name {grid-row:1/3}
- .recognition-trophy {grid-row:1/3;align-self:start}
- .portfolio-recognition p {grid-column:3}
- .portfolio-recognition p+p {border:0;padding:0}
+.portfolio-recognition-inner {
+  max-width:1600px;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);
+  gap:18px;padding-block:22px;
 }
+.recognition-trophy {grid-column:1}
 @media(max-width:700px){
- .portfolio-recognition-inner {grid-template-columns:auto 1fr;gap:12px;padding-block:18px}
- .portfolio-recognition .si-name {grid-column:1/-1;grid-row:1;padding-bottom:14px;border-bottom:1px solid var(--line)}
- .recognition-trophy {grid-column:1;grid-row:2/4}
- .portfolio-recognition p {grid-column:2}
+  .portfolio-recognition-inner {grid-template-columns:auto minmax(0,1fr);gap:10px 16px}
+  .recognition-trophy {grid-row:1/3;align-self:start}
+  .portfolio-recognition-inner p {grid-column:2}
+  .portfolio-recognition p+p {border:0;padding:0}
 }
 .si-bg-layer figcaption {position:absolute;bottom:0;right:0;left:0;min-height:6%;display:flex;align-items:center;justify-content:flex-end;padding:7px 12px;color:white;background:#08090c;font:500 12px/1.35 var(--sans)}
 .doctor-still img,.ai-doctors-image img {display:block;width:100%;max-height:none;height:auto}
@@ -169,41 +164,71 @@ body.in-story-intro #visit-notice {inset-block-end:calc(58px + env(safe-area-ins
 #story-intro:not(.pinned) .si-foot {display:none}
 @media(prefers-reduced-motion:reduce){.si-scroll-motion{animation:none}}
 
-/* The photograph stays pinned; captions move with the page's vertical scroll. */
-#story-intro.pinned {height:520svh}
-.pinned .si-sticky {max-width:none;isolation:isolate}
-.pinned .si-stage {position:relative;display:block;isolation:isolate;overflow:hidden;background:#171412}
-.pinned .si-beat {display:contents}
-.pinned .si-bg-layer {
-  position:absolute;inset:0;visibility:visible;opacity:var(--si-bg-alpha,0);
-  z-index:var(--si-bg-z,0);margin:0;pointer-events:none;
+/* Keep the photo and controls sticky; the captions are ordinary document scroll. */
+#story-intro.pinned {
+  --si-chapter:84svh;
+  --si-anchor:62svh;
+  --si-top-space:0px;
+  --si-foot-space:48px;
+  display:grid;isolation:isolate;overflow:clip;height:auto;
 }
+#story-intro.pinned > * {grid-area:1/1;min-width:0}
+.pinned > .si-sticky,.si-chrome {
+  position:sticky;inset-block-start:0;align-self:start;height:100svh;box-sizing:border-box;
+}
+.pinned > .si-sticky {
+  display:block;z-index:0;pointer-events:none;max-width:none;width:100%;margin:0;
+  padding-block:var(--si-top-space) var(--si-foot-space);
+}
+.pinned .si-stage {
+  position:relative;display:block;height:100%;overflow:hidden;background:#171412;
+}
+.pinned .si-bg-layer {
+  position:absolute;inset:0;visibility:visible;opacity:0;margin:0;
+  transition:opacity .46s ease-in-out;
+}
+.pinned .si-bg-layer.is-revealed {opacity:1}
 .pinned .si-bg-layer img {transform:none;transition:none}
-.pinned .si-bg-layer figcaption {width:max-content;max-width:100%;left:auto;min-height:0;background:#08090cdb}
-.pinned .si-beat .si-copy {
-  position:absolute;z-index:10;inset-inline-start:var(--edge);top:62%;
+.pinned .si-bg-layer figcaption {
+  width:max-content;max-width:100%;left:auto;min-height:0;background:#08090cdb;
+}
+.si-chrome {z-index:3;pointer-events:none}
+.pinned .si-top,.pinned .si-foot {pointer-events:auto;background:var(--paper)}
+.pinned .si-foot {
+  position:absolute;inset:auto 0 0;margin:0;padding-inline:var(--edge);
+  min-height:var(--si-foot-space);box-sizing:border-box;
+}
+.pinned .si-scroll-cue {inset-inline-end:var(--edge)}
+body:not(.in-story-intro) .si-scroll-motion {animation-play-state:paused}
+.si-flow {position:relative;z-index:2;pointer-events:none}
+.pinned .si-flow .si-beat {
+  display:block;position:relative;height:var(--si-chapter);
+  visibility:visible;opacity:1;transition:none;pointer-events:none;
+}
+.pinned .si-flow .si-beat:last-child {height:100svh}
+.pinned .si-flow .si-copy {
+  position:absolute;inset-inline-start:var(--edge);top:var(--si-anchor);
   width:min(690px,calc(100% - 2 * var(--edge)));
   padding:clamp(16px,2.6vw,31px);max-height:none;overflow:visible;box-sizing:border-box;
-  transform:translateY(calc(-50% + var(--si-shift,0px)));
+  transform:translateY(-50%);pointer-events:auto;
   color:#fffaf2;background:rgba(25,21,18,.9);border-inline-start:3px solid #cf565e;
   box-shadow:0 8px 32px rgba(0,0,0,.18);
-  opacity:var(--si-copy-alpha,0);visibility:visible;transition:none;
+  opacity:1;transition:none;
 }
-.pinned .si-beat:not(.is-active) .si-copy {pointer-events:none}
 .pinned .si-copy .si-u {text-decoration-color:#f88b90}
 .pinned .si-copy a:focus-visible {outline-color:#ffa9ad}
 .pinned .si-copy .si-p,.pinned .si-copy .si-read {color:inherit}
 .pinned .si-copy .si-read {border-color:#f88b90}
 .pinned .si-copy .si-read span {color:#f88b90}
 @media(min-width:801px){
-  .pinned .si-top {background:var(--paper)}
   .pinned .si-copy .si-h {font-size:clamp(39px,min(4.1vw,6.5svh),74px)}
 }
 @media(max-width:800px){
-  .pinned .si-beat .si-copy {top:68%}
+  #story-intro.pinned {--si-anchor:65svh;--si-top-space:36px}
+  .pinned .si-top {position:absolute;inset:0 0 auto;height:var(--si-top-space);box-sizing:border-box}
   .pinned .si-beat:not(.si-about) .si-h {font-size:clamp(25px,min(6.9vw,4.8svh),40px)}
   .pinned .si-about .si-h {font-size:clamp(25px,7vw,37px)}
-  .pinned .si-about .si-bg-layer img {object-position:50% 32%}
+  .pinned [data-bg="5"] img {object-position:50% 32%}
 }
 
 /* Keep the existing consent choices clear of the moving headline. */
@@ -211,4 +236,13 @@ body.in-story-intro #visit-notice {
   inset-block-start:calc(54px + env(safe-area-inset-top,0px));
   inset-block-end:auto;
   font:500 13px/1.4 var(--sans);
+}
+
+#progressBar {width:100%;transform:scaleX(0);transform-origin:left center}
+@supports (animation-timeline: scroll(root block)) {
+  #progressBar {animation:si-progress linear both;animation-timeline:scroll(root block)}
+  @keyframes si-progress {to {transform:scaleX(1)}}
+}
+.portfolio-back-marker {
+  position:absolute;top:0;left:0;width:1px;height:400px;pointer-events:none;
 }

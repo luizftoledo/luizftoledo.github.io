@@ -32,16 +32,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Reading progress bar
+  // Use the browser's scroll timeline for the decorative reading bar.
   const progressBar = document.getElementById('progressBar');
+  const nativeProgress = CSS.supports('animation-timeline: scroll(root block)');
+  const hasObserver = 'IntersectionObserver' in window;
   const updateProgress = () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.body.scrollHeight - window.innerHeight;
-    const p = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    if (progressBar) progressBar.style.width = p + '%';
+    if (nativeProgress || !progressBar || document.body.classList.contains('in-story-intro')) return;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+    progressBar.style.transform = `scaleX(${progress})`;
   };
 
-  // Back to top button
   const backBtn = document.createElement('button');
   backBtn.className = 'back-to-top';
   backBtn.innerHTML = '↑';
@@ -49,25 +50,32 @@ document.addEventListener('DOMContentLoaded', () => {
   backBtn.setAttribute('aria-label', 'Back to top');
   backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   document.body.appendChild(backBtn);
-  const toggleBackBtn = () => {
-    if (window.scrollY > 400) backBtn.classList.add('show'); else backBtn.classList.remove('show');
-  };
+  const toggleBackBtn = () => backBtn.classList.toggle('show', window.scrollY > 400);
+  if (hasObserver) {
+    const marker = document.createElement('span');
+    marker.setAttribute('aria-hidden', 'true');
+    marker.className = 'portfolio-back-marker';
+    document.body.appendChild(marker);
+    new IntersectionObserver(([entry]) => backBtn.classList.toggle('show', !entry.isIntersecting))
+      .observe(marker);
+  }
 
-  // Throttled scroll handler using requestAnimationFrame
-  let scrollTicking = false;
-  window.addEventListener('scroll', () => {
-    if (!scrollTicking) {
+  // Older browsers still get a lightweight progress bar below the introduction.
+  if (!nativeProgress || !hasObserver) {
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (scrollTicking || (hasObserver && document.body.classList.contains('in-story-intro'))) return;
+      scrollTicking = true;
       requestAnimationFrame(() => {
         updateProgress();
-        toggleBackBtn();
+        if (!hasObserver) toggleBackBtn();
         scrollTicking = false;
       });
-      scrollTicking = true;
-    }
-  });
+    }, {passive:true});
+  }
   window.addEventListener('load', () => {
     updateProgress();
-    toggleBackBtn();
+    if (!hasObserver) toggleBackBtn();
     highlightHashTarget();
   });
   window.addEventListener('hashchange', () => {
