@@ -242,3 +242,41 @@ body.in-story-intro #visit-notice {
 .portfolio-back-marker {
   position:absolute;top:0;left:0;width:1px;height:400px;pointer-events:none;
 }
+
+
+/* One quiet control strip leaves the lead image edge-to-edge. */
+#story-intro.pinned {--si-top-space:0px;--si-foot-space:calc(48px + env(safe-area-inset-bottom,0px))}
+.pinned .si-foot {
+  display:grid;grid-template-columns:1fr auto 1fr;justify-content:normal;
+  padding-block-end:env(safe-area-inset-bottom,0px);border:0;
+}
+.si-chapters {display:flex;align-self:stretch;min-width:0}
+.si-chapters button[aria-controls] {flex:0 0 34px}
+.pinned .si-foot .si-scroll-cue {position:static;justify-self:center}
+.pinned .si-foot .si-top,#story-intro:not(.pinned) .si-foot .si-top {
+  position:static;inset:auto;height:auto;margin:0;padding:0;justify-self:end;
+}
+.si-foot .si-actions {gap:5px;font-size:13px;font-weight:500}
+.si-foot .si-actions a {display:inline-flex;min-height:44px;align-items:center;padding-inline:6px;color:var(--muted);white-space:nowrap}
+.si-foot .si-actions a:hover,.si-foot .si-actions .language-switch {color:var(--ink)}
+.si-foot .si-actions .language-switch {border:0;justify-content:center;min-width:36px;box-sizing:border-box;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
+.si-foot .si-actions a:focus-visible,.si-foot button:focus-visible {outline:2px solid var(--red);outline-offset:-3px}
+#story-intro:not(.pinned) .si-foot {display:flex;justify-content:flex-end}
+#story-intro:not(.pinned) .si-chapters {display:none}
+.pinned [data-bg="5"] {background:#090909}
+[data-bg="5"] img,.pinned [data-bg="5"] img {object-position:50% 23%}
+@media(min-width:801px){
+  .pinned [data-bg="5"] img {width:59%;inset-inline-start:auto;inset-inline-end:0;object-fit:contain;object-position:right center}
+}
+@media(max-width:800px){
+  .pinned .si-foot {grid-template-columns:auto minmax(0,1fr) auto;padding-inline:clamp(8px,3vw,24px)}
+  .si-chapters button[aria-controls] {flex-basis:clamp(22px,6vw,34px)}
+}
+@media(max-width:480px){
+  .pinned .si-foot .si-scroll-cue > span {display:none}
+  .si-foot .si-actions {font-size:12px;gap:0}
+}
+
+.pinned .si-foot .si-chapters {grid-area:1 / 1}
+.pinned .si-foot .si-scroll-cue {grid-area:1 / 2}
+.pinned .si-foot .si-top {grid-area:1 / 3}
