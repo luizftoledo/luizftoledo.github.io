@@ -168,3 +168,47 @@ body.in-story-intro #visit-notice {inset-block-end:calc(58px + env(safe-area-ins
 #story-intro:not(.pinned) .si-copy {opacity:1;max-height:none}
 #story-intro:not(.pinned) .si-foot {display:none}
 @media(prefers-reduced-motion:reduce){.si-scroll-motion{animation:none}}
+
+/* The photograph stays pinned; captions move with the page's vertical scroll. */
+#story-intro.pinned {height:520svh}
+.pinned .si-sticky {max-width:none;isolation:isolate}
+.pinned .si-stage {position:relative;display:block;isolation:isolate;overflow:hidden;background:#171412}
+.pinned .si-beat {display:contents}
+.pinned .si-bg-layer {
+  position:absolute;inset:0;visibility:visible;opacity:var(--si-bg-alpha,0);
+  z-index:var(--si-bg-z,0);margin:0;pointer-events:none;
+}
+.pinned .si-bg-layer img {transform:none;transition:none}
+.pinned .si-bg-layer figcaption {width:max-content;max-width:100%;left:auto;min-height:0;background:#08090cdb}
+.pinned .si-beat .si-copy {
+  position:absolute;z-index:10;inset-inline-start:var(--edge);top:62%;
+  width:min(690px,calc(100% - 2 * var(--edge)));
+  padding:clamp(16px,2.6vw,31px);max-height:none;overflow:visible;box-sizing:border-box;
+  transform:translateY(calc(-50% + var(--si-shift,0px)));
+  color:#fffaf2;background:rgba(25,21,18,.9);border-inline-start:3px solid #cf565e;
+  box-shadow:0 8px 32px rgba(0,0,0,.18);
+  opacity:var(--si-copy-alpha,0);visibility:visible;transition:none;
+}
+.pinned .si-beat:not(.is-active) .si-copy {pointer-events:none}
+.pinned .si-copy .si-u {text-decoration-color:#f88b90}
+.pinned .si-copy a:focus-visible {outline-color:#ffa9ad}
+.pinned .si-copy .si-p,.pinned .si-copy .si-read {color:inherit}
+.pinned .si-copy .si-read {border-color:#f88b90}
+.pinned .si-copy .si-read span {color:#f88b90}
+@media(min-width:801px){
+  .pinned .si-top {background:var(--paper)}
+  .pinned .si-copy .si-h {font-size:clamp(39px,min(4.1vw,6.5svh),74px)}
+}
+@media(max-width:800px){
+  .pinned .si-beat .si-copy {top:68%}
+  .pinned .si-beat:not(.si-about) .si-h {font-size:clamp(25px,min(6.9vw,4.8svh),40px)}
+  .pinned .si-about .si-h {font-size:clamp(25px,7vw,37px)}
+  .pinned .si-about .si-bg-layer img {object-position:50% 32%}
+}
+
+/* Keep the existing consent choices clear of the moving headline. */
+body.in-story-intro #visit-notice {
+  inset-block-start:calc(54px + env(safe-area-inset-top,0px));
+  inset-block-end:auto;
+  font:500 13px/1.4 var(--sans);
+}
