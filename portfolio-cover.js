@@ -3,7 +3,6 @@
   if (!cover || !window.IntersectionObserver) return;
   const sticky = cover.querySelector('.si-sticky');
   const scene = cover.querySelector('.si-stage');
-  const top = cover.querySelector('.si-top');
   const foot = cover.querySelector('.si-foot');
   const chapters = [...cover.querySelectorAll('.si-beat')];
   const photos = chapters.map(chapter => chapter.querySelector('.si-bg-layer'));
@@ -55,7 +54,7 @@
       if (enable) {
         scene.append(...photos);
         flow.append(...chapters);
-        chrome.append(top, foot);
+        chrome.append(foot);
         cover.append(flow, chrome);
         cover.classList.add('pinned');
         select(0);
@@ -65,7 +64,6 @@
         cover.classList.remove('pinned');
         chapters.forEach((chapter, i) => chapter.prepend(photos[i]));
         scene.append(...chapters);
-        sticky.prepend(top);
         sticky.append(foot);
         flow.remove();
         chrome.remove();
