@@ -152,22 +152,9 @@ body.in-story-intro #visit-notice {inset-block-end:calc(58px + env(safe-area-ins
   gap:6px;color:var(--ink);font:500 12px/1 var(--sans);white-space:nowrap;
 }
 .pinned.is-last .si-scroll-cue {visibility:hidden}
-.si-scroll-cue svg {width:17px;height:22px;flex:none;color:var(--red)}
-.si-scroll-cue .si-scroll-touch {display:none}
-.si-scroll-motion {animation:si-wheel 1.45s ease-in-out 3}
-@keyframes si-wheel {
-  0%,100% {transform:translateY(0)}
-  48%,64% {transform:translateY(3px)}
-}
-@media(pointer:coarse){
-  .si-scroll-cue .si-scroll-mouse {display:none}
-  .si-scroll-cue .si-scroll-touch {display:block}
-  .si-scroll-touch .si-scroll-motion {animation-name:si-swipe}
-  @keyframes si-swipe {
-    0%,100% {transform:translateY(0)}
-    48%,64% {transform:translateY(-3px)}
-  }
-}
+.si-scroll-cue svg {width:23px;height:28px;flex:none;color:var(--red)}
+.si-scroll-motion {stroke:#fff;stroke-width:1.15;animation:si-wheel .72s linear infinite}
+@keyframes si-wheel {to {transform:translateY(2.5px)}}
 @media(max-width:800px){
   .pinned .si-about {grid-template-rows:minmax(100px,44svh) minmax(0,1fr)}
   .pinned .si-about .si-copy {align-self:start}
