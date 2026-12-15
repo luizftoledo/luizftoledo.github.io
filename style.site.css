@@ -459,3 +459,10 @@ html #newsroom .nr-panel h3, html #newsroom .nr-items b { font-family: var(--ser
 .story-more:not([open]) > summary span:last-child,
 .story-more[open] > summary span:first-child { display:none; }
 .story-more > summary:hover { text-decoration:underline; text-underline-offset:4px; }
+
+.report-photo { margin-bottom:14px; }
+.report-photo > div { aspect-ratio:1.65; overflow:hidden; }
+.report-photo img { display:block; width:100%; height:100%; object-fit:cover; }
+.report-photo img[src$="rotulos.webp"] { object-position:50% 100%; }
+.report-photo img[src*="artefatos-indigenas"] { max-width:none; width:240%; object-position:0 64%; }
+.report-photo figcaption { margin-top:5px; font:400 .76rem/1.4 var(--sans); color:var(--muted); }
