@@ -130,7 +130,7 @@
       items: [
         { t: 'Datafixers', k: '2022 – present · Founder', d: 'US$100,000 grant from the Brown Institute (Columbia). Gabo Prize 2024 with InfoAmazonia. Best data project in Brazil 2023. Published with ICIJ, OCCRP and the BBC.', links: [['https://datafixers.org/', 'datafixers.org ↗']] },
         { t: 'Abraji', k: '2019 – 2024 · Director for FOIA projects', d: 'National research on Brazil\'s access to information law; contributed to training 2,000+ journalists.' },
-        { t: 'Fiquem Sabendo', k: '2019 – 2023 · Cofounder, content director', d: 'Nonprofit specialised in public records requests. The presidential corporate-card project triggered investigations against current and former presidents.' },
+        { t: 'Fiquem Sabendo', k: '2019 – 2023 · Cofounder, content director', d: 'Led the first public disclosure of presidential payment-card receipts. The records informed two complaints added to a federal audit that issued recommendations on documenting who received meals and accommodation in 2026.', links: [['https://btcu.apps.tcu.gov.br/api/obterDocumentoPdf/80275090#page=115', 'TCU audit ruling']] },
         { t: 'Jeduca', k: 'Present · Director, course co-creator', d: 'Co-created a course taken by 1,000+ journalists and students.' }
       ]
     },
