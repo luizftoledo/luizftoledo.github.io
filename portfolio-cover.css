@@ -280,3 +280,16 @@ body.in-story-intro #visit-notice {
 .pinned .si-foot .si-chapters {grid-area:1 / 1}
 .pinned .si-foot .si-scroll-cue {grid-area:1 / 2}
 .pinned .si-foot .si-top {grid-area:1 / 3}
+
+/* Fade the museum sign behind the opening headline. */
+#story-intro .si-bg-layer[data-bg="0"]::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:rgba(13,10,8,.65);
+  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px);
+  mask-image:linear-gradient(to right,#000 0 40%,transparent 54%);
+}
+@media (max-aspect-ratio: 1/1) {
+  #story-intro.pinned [data-bg="0"] img {object-position:67% center}
+  #story-intro.pinned [data-bg="0"]::after {mask-image:linear-gradient(to right,#000,transparent 32%)}
+}
