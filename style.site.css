@@ -466,3 +466,7 @@ html #newsroom .nr-panel h3, html #newsroom .nr-items b { font-family: var(--ser
 .report-photo img[src$="rotulos.webp"] { object-position:50% 100%; }
 .report-photo img[src*="artefatos-indigenas"] { max-width:none; width:240%; object-position:0 64%; }
 .report-photo figcaption { margin-top:5px; font:400 .76rem/1.4 var(--sans); color:var(--muted); }
+
+@media (min-width:761px) {
+  #short-videos .film-row:not(.vertical) .film-head button { display:none; }
+}
