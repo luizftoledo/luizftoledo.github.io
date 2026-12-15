@@ -470,3 +470,14 @@ html #newsroom .nr-panel h3, html #newsroom .nr-items b { font-family: var(--ser
 @media (min-width:761px) {
   #short-videos .film-row:not(.vertical) .film-head button { display:none; }
 }
+
+.bbc-search-more > summary {
+  display:flex; justify-content:space-between; align-items:center; gap:16px;
+  border-block:1px solid var(--line-strong); padding:16px 0; list-style:none;
+  font:500 clamp(21px,2vw,30px)/1.2 var(--serif); cursor:pointer;
+}
+.bbc-search-more > summary::-webkit-details-marker { display:none; }
+.bbc-search-more > summary::after { content:'+'; color:var(--red); font:400 26px/1 var(--sans); }
+.bbc-search-more[open] > summary::after { content:'−'; }
+.bbc-search-more > summary:hover { color:var(--red); }
+.bbc-search-more .bbc-search-grid.wide { margin:24px 0 0; }
