@@ -445,3 +445,17 @@ html #newsroom .nr-panel h3, html #newsroom .nr-items b { font-family: var(--ser
   .impact-card > .axis-copy { font-size:1rem; margin-top:12px; }
   .impact-card > h3 svg { width:20px; }
 }
+
+.story-more > summary {
+  display:inline-flex; align-items:center; gap:10px; min-height:44px;
+  font:600 .94rem/1.4 var(--sans); color:var(--red); cursor:pointer; list-style:none;
+}
+.story-more > summary::-webkit-details-marker { display:none; }
+.story-more > summary::after {
+  content:""; width:7px; height:7px; border:solid currentColor; border-width:0 1.5px 1.5px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+.story-more[open] > summary::after { transform:translateY(2px) rotate(225deg); }
+.story-more:not([open]) > summary span:last-child,
+.story-more[open] > summary span:first-child { display:none; }
+.story-more > summary:hover { text-decoration:underline; text-underline-offset:4px; }
