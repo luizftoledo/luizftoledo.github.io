@@ -79,21 +79,21 @@
       label: 'Investigative Reporting', kicker: 'The investigations desk', title: 'Investigative Reporting', anchor: '#investigative', video: 'epstein',
       items: [
         { t: 'The Epstein–Brazil connection', k: 'BBC News Brasil · 9-part series', img: 'images/epstein.jpeg', d: 'Millions of released files searched with scrapers; the series led to a Federal Prosecution investigation in Brazil.', links: [['#epstein-investigation', 'Read the series'], ['https://www.bbc.com/news/articles/cr4576v66kno', 'In English ↗']] },
-        { t: 'The global industry of AI-generated fake doctors targeting elderly Brazilians', k: 'BBC News Brasil', img: 'images/ai_fake_doctors_youtube.png', links: [[BBCPT + 'cz0j8lp5xmvo', 'Read the original ↗'], [BBCPT + 'cn4ddgl7vkno', 'Follow-up ↗']] },
-        { t: 'Sexual abuse in Brazil\'s military schools', k: 'BBC News Brasil', img: 'images/military_schools_abuse_1770375222284.png', links: [[BBCPT + 'c5ydlv11pe1o', 'Read the original ↗'], ['portfolio-investigativo/escolas-militares/index.html', 'In English']] },
-        { t: 'How fake bottle caps and seals fuel Brazil\'s counterfeit alcohol market', k: 'BBC News Brasil', img: 'images/metanol.jpg', links: [[BBCPT + 'ce84kg923ero', 'Read the original ↗'], ['portfolio-investigativo/metanol/index.html', 'In English']] },
-        { t: 'Giant Amazon fish turned into luxury handbags – but who profits?', k: 'BBC News Brasil', img: 'images/amazon_fish_pirarucu.png', links: [[BBCPT + 'cy40vwy4v13o.amp', 'Read the original ↗'], ['portfolio-investigativo/pirarucu/index.html', 'In English']] },
-        { t: 'Secret Budget Amendment Linked to Slave Labor', k: 'BBC News Brasil', img: 'images/slave_labor_stone.png', links: [[BBCPT + 'c1drv0wkr9ro', 'Read the original ↗'], ['portfolio-investigativo/orcamento-secreto/index.html', 'In English']] },
-        { t: 'Brazilians Face Abuse in Irish Meat Industry', k: 'BBC News Brasil', img: 'images/irish_meat_industry.png', links: [[BBCPT + 'cdd900l6dnmo', 'Read the original ↗'], ['portfolio-investigativo/irlanda/index.html', 'In English']] },
-        { t: 'Failed enforcement: indigenous objects containing animal parts are freely sold online', k: 'UOL', img: 'images/indigenous_artifacts_smuggling.png', links: [['https://tab.uol.com.br/noticias/redacao/2024/07/31/venda-ilegal-de-artefatos-indigenas-cresce-com-baixa-fiscalizacao-nas-redes.htm', 'Read the original ↗'], ['portfolio-investigativo/artefatos-indigenas/index.html', 'In English']] },
-        { t: 'Political Backing Fuels Land Grabbing in Brazil\'s Distrito Federal', k: 'Revista Piauí', img: 'images/land_grabbing_df.png', links: [['https://piaui.folha.uol.com.br/distrito-federal-grileiros-car-brasilia/', 'Read the original ↗'], ['portfolio-investigativo/grileiros-df/index.html', 'In English']] },
-        { t: 'A world heritage site under attack in Brazil', k: 'Revista Piauí · OCCRP', img: 'images/violin.jpg', links: [['https://piaui.folha.uol.com.br/um-parque-no-coracao-do-contrabando-de-pau-brasil/', 'Read the original ↗'], ['portfolio-investigativo/pau-brasil/index.html', 'In English']] }
+        { t: 'The global industry of AI-generated fake doctors targeting elderly Brazilians', k: 'BBC News Brasil', img: 'images/reporting/saude.webp', credit: 'Getty Images', links: [[BBCPT + 'cz0j8lp5xmvo', 'Read the original ↗'], [BBCPT + 'cn4ddgl7vkno', 'Follow-up ↗']] },
+        { t: 'Sexual abuse in Brazil\'s military schools', k: 'BBC News Brasil', img: 'images/reporting/escola.webp', credit: 'Governo do Paraná', links: [[BBCPT + 'c5ydlv11pe1o', 'Read the original ↗'], ['portfolio-investigativo/escolas-militares/index.html', 'In English']] },
+        { t: 'How fake bottle caps and seals fuel Brazil\'s counterfeit alcohol market', k: 'BBC News Brasil', img: 'images/reporting/rotulos.webp', credit: 'Reprodução / BBC News Brasil', links: [[BBCPT + 'ce84kg923ero', 'Read the original ↗'], ['portfolio-investigativo/metanol/index.html', 'In English']] },
+        { t: 'Giant Amazon fish turned into luxury handbags – but who profits?', k: 'BBC News Brasil', img: 'images/reporting/pirarucu.webp', credit: 'Bernardo Oliveira / Asproc', links: [[BBCPT + 'cy40vwy4v13o.amp', 'Read the original ↗'], ['portfolio-investigativo/pirarucu/index.html', 'In English']] },
+        { t: 'Secret Budget Amendment Linked to Slave Labor', k: 'BBC News Brasil', img: 'images/reporting/pedreira.webp', credit: 'Vitor Serrano / BBC', links: [[BBCPT + 'c1drv0wkr9ro', 'Read the original ↗'], ['portfolio-investigativo/orcamento-secreto/index.html', 'In English']] },
+        { t: 'Brazilians Face Abuse in Irish Meat Industry', k: 'BBC News Brasil', img: 'images/reporting/irlanda.webp', credit: 'Getty Images', links: [[BBCPT + 'cdd900l6dnmo', 'Read the original ↗'], ['portfolio-investigativo/irlanda/index.html', 'In English']] },
+        { t: 'Failed enforcement: indigenous objects containing animal parts are freely sold online', k: 'UOL', img: 'portfolio-investigativo/artefatos-indigenas/imgs/photo-01.jpg', credit: 'Reprodução / UOL TAB', links: [['https://tab.uol.com.br/noticias/redacao/2024/07/31/venda-ilegal-de-artefatos-indigenas-cresce-com-baixa-fiscalizacao-nas-redes.htm', 'Read the original ↗'], ['portfolio-investigativo/artefatos-indigenas/index.html', 'In English']] },
+        { t: 'Political Backing Fuels Land Grabbing in Brazil\'s Distrito Federal', k: 'Revista Piauí', img: 'images/reporting/brasilia.png', credit: 'Sérgio Lima', links: [['https://piaui.folha.uol.com.br/distrito-federal-grileiros-car-brasilia/', 'Read the original ↗'], ['portfolio-investigativo/grileiros-df/index.html', 'In English']] },
+        { t: 'A world heritage site under attack in Brazil', k: 'Revista Piauí · OCCRP', img: 'images/reporting/pau-brasil.jpg', credit: 'Joana Moncau', links: [['https://piaui.folha.uol.com.br/um-parque-no-coracao-do-contrabando-de-pau-brasil/', 'Read the original ↗'], ['portfolio-investigativo/pau-brasil/index.html', 'In English']] }
       ]
     },
     ai: {
       label: 'Investigating AI', kicker: 'The AI desk', title: 'Investigating AI', anchor: '#investigating-ai', video: 'doctors',
       items: [
-        { t: 'AI-generated videos that eroticise Brazil\'s brutal history are reaching millions on YouTube', k: 'BBC News Brasil · featured', img: 'images/ai_fake_doctors_illustration.png', links: [[BBCPT + 'c3r0194grx2o', 'Read ↗'], ['https://www.instagram.com/p/DcosT9TE5T3/', 'Instagram ↗']] },
+        { t: 'AI-generated videos that eroticise Brazil\'s brutal history are reaching millions on YouTube', k: 'BBC News Brasil · featured', img: 'images/reporting/canais.webp', credit: 'Reprodução / YouTube', links: [[BBCPT + 'c3r0194grx2o', 'Read ↗'], ['https://www.instagram.com/p/DcosT9TE5T3/', 'Instagram ↗']] },
         { t: 'The global underground industry of fake AI doctors', k: 'BBC News Brasil', links: [[BBCPT + 'cz0j8lp5xmvo', 'Read ↗']] },
         { t: '‘Fatal harm’: a doctor finds his face cloned by AI', k: 'BBC News Brasil · follow-up', links: [[BBCPT + 'cn4ddgl7vkno', 'Read ↗']] },
         { t: 'Workers saying goodbye to formal employment to chase the dream of making AI videos', k: 'Work and platforms', links: [[BBCPT + 'c5yzyy730nro', 'Read ↗']] },
@@ -1021,7 +1021,7 @@
     if (d.items) {
       html += '<ol class="nr-items">' + d.items.map(function (it) {
         return '<li>' + (it.img ? '<img src="' + esc(it.img) + '" alt="" loading="lazy">' : '') + '<div>' +
-          (it.k ? '<span class="nr-ik">' + esc(it.k) + '</span>' : '') + '<b>' + esc(it.t) + '</b>' +
+          (it.k ? '<span class="nr-ik">' + esc(it.k) + (it.credit ? ' · ' + esc(it.credit) : '') + '</span>' : '') + '<b>' + esc(it.t) + '</b>' +
           (it.d ? '<p>' + esc(it.d) + '</p>' : '') +
           (it.links ? '<span class="nr-il">' + it.links.map(linkHtml).join('') + '</span>' : '') + '</div></li>';
       }).join('') + '</ol>';
