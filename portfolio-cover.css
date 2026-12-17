@@ -293,3 +293,10 @@ body.in-story-intro #visit-notice {
   #story-intro.pinned [data-bg="0"] img {object-position:67% center}
   #story-intro.pinned [data-bg="0"]::after {mask-image:linear-gradient(to right,#000,transparent 32%)}
 }
+
+/* Keep the reach links legible in the portrait chapter's dark caption. */
+.si-about .si-reach {margin-top:.6em}
+.pinned .si-about .si-reach a {color:inherit;text-decoration:underline;text-decoration-color:#f88b90}
+@media(max-width:800px){
+  .pinned #lead-5 .si-copy {top:55svh}
+}
