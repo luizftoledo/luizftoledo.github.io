@@ -6,13 +6,15 @@
   const foot = cover.querySelector('.si-foot');
   const chapters = [...cover.querySelectorAll('.si-beat')];
   const photos = chapters.map(chapter => chapter.querySelector('.si-bg-layer'));
-  const tabs = [...foot.querySelectorAll('[aria-controls]')];
+  const portrait = chapters.at(-1);
+  const compact = matchMedia('(max-width: 800px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce), (max-height: 499px)');
   const flow = document.createElement('div');
   const chrome = document.createElement('div');
   flow.className = 'si-flow';
   chrome.className = 'si-chrome';
   let active = -1;
+  let inlinePortrait = false;
   let mounted = false;
   let chaptersObserver;
   let line;
@@ -23,7 +25,6 @@
     active = index;
     chapters.forEach((chapter, i) => {
       chapter.classList.toggle('is-active', i === index);
-      tabs[i].setAttribute('aria-pressed', String(i === index));
       photos[i].classList.toggle('is-revealed', i <= index);
       photos[i].toggleAttribute('inert', mounted && i !== index);
     });
@@ -48,11 +49,14 @@
 
   function layout() {
     const enable = !reduced.matches;
-    if (mounted !== enable) {
+    const inline = enable && compact.matches;
+    if (mounted !== enable || inlinePortrait !== inline) {
+      inlinePortrait = inline;
       mounted = enable;
       active = -1;
       if (enable) {
         scene.append(...photos);
+        if (inlinePortrait) portrait.prepend(photos.at(-1));
         flow.append(...chapters);
         chrome.append(foot);
         cover.append(flow, chrome);
@@ -72,13 +76,6 @@
     }
     if (mounted) observeChapters();
   }
-
-  tabs.forEach((tab, i) => tab.addEventListener('click', () => {
-    if (!mounted) return;
-    const target = chapters[i].getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({top:target, behavior:'instant'});
-    select(i);
-  }));
 
   const coverObserver = new IntersectionObserver(([entry]) => {
     document.body.classList.toggle('in-story-intro', entry.isIntersecting);
