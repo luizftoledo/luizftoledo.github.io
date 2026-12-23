@@ -11,7 +11,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <script type="module" crossorigin src="./assets/index-BveLPsyH.js?v=fotos"></script>
+  <script>
+    // Celular: reduz as texturas pela metade ao abrir, para a página não estourar a memória e recarregar sozinha.
+    if((matchMedia('(pointer: coarse)').matches||innerWidth<=820)&&window.createImageBitmap){
+      const original=window.createImageBitmap.bind(window);
+      window.createImageBitmap=async(source,...args)=>{
+        const image=await original(source,...args);
+        const side=Math.max(image.width,image.height);
+        if(!(source instanceof Blob)||side<=512)return image;
+        try{
+          const scale=Math.min(.5,1024/side);
+          const options=args.length===1&&typeof args[0]==='object'?args[0]:{};
+          const small=await original(image,{premultiplyAlpha:options.premultiplyAlpha||'none',colorSpaceConversion:options.colorSpaceConversion||'none',resizeWidth:Math.round(image.width*scale),resizeHeight:Math.round(image.height*scale),resizeQuality:'high'});
+          image.close();
+          return small;
+        }catch{return image}
+      };
+    }
+  </script>
+  <script type="module" crossorigin src="./assets/index-BveLPsyH.js?v=tutorial"></script>
+  <link rel="stylesheet" href="./tutorial.css?v=1">
+  <script defer src="./tutorial.js?v=1"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-T7-h_yGQ.css">
 </head>
 <body>
