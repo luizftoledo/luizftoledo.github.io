@@ -23,9 +23,44 @@
     });
   });
 
+  // On phones, long lists start folded. Without JavaScript they stay open.
+  const portuguese = document.documentElement.lang.toLowerCase().startsWith('pt');
+  const folds = new Map();
+  [
+    ['#investigative .cards', 4],
+    ['#investigating-ai .cards', 3],
+    ['#osint-investigations .osint-grid', 3],
+    ['#initiatives-led .init-cards', 2],
+    ['.research-trail', 3],
+    ['.grant-list', 3]
+  ].forEach(([selector, keep]) => {
+    const list = document.querySelector(selector);
+    const rest = list ? [...list.children].slice(keep) : [];
+    if (!rest.length) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'fold-more';
+    button.textContent = (portuguese ? 'Ver mais ' : 'Show more ') + '(' + rest.length + ')';
+    const open = () => {
+      rest.forEach(item => { item.classList.remove('is-folded'); folds.delete(item); });
+      button.hidden = true;
+    };
+    rest.forEach(item => { item.classList.add('is-folded'); folds.set(item, open); });
+    button.addEventListener('click', () => {
+      open();
+      rest[0].tabIndex = -1;
+      rest[0].focus({preventScroll: true});
+    });
+    list.after(button);
+  });
+  function unfold(target) {
+    for (let node = target; node; node = node.parentElement) folds.get(node)?.();
+  }
+
   // Reveal destinations before the newsroom's own scroll handlers run.
   function reveal(hash) {
     const target = document.getElementById(hash.slice(1));
+    unfold(target);
     if (!target?.closest('[data-work][hidden]')) return;
     filter('all');
     return target;
@@ -37,4 +72,5 @@
     reveal(link.hash);
   }, true);
   window.addEventListener('hashchange', () => reveal(location.hash)?.scrollIntoView());
+  unfold(document.getElementById(location.hash.slice(1)));
 })();

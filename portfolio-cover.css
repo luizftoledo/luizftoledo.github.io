@@ -321,3 +321,37 @@ body.in-story-intro #visit-notice {
   }
   .pinned .si-foot .si-actions a:focus-visible {outline-color:#ffa9ad}
 }
+
+/* Name the author on the first screen of the opening, in the existing strip. */
+.si-foot .si-id {display:inline-flex;align-items:center;gap:10px;margin-inline-end:auto;min-height:44px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.si-id b {font:600 19px/1 var(--serif);letter-spacing:-.025em}
+.si-id span {font:500 13px/1 var(--sans);color:var(--muted)}
+.si-id:hover b {text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
+.si-foot .si-id:focus-visible {outline:2px solid var(--red);outline-offset:-3px}
+.pinned .si-foot .si-id {pointer-events:auto}
+@media(max-width:800px){
+  .pinned .si-foot {align-items:stretch}
+  .pinned .si-foot .si-id {background:#171412e8;color:#fffaf2;padding-inline:12px 4px}
+  .pinned .si-foot .si-id b {font-size:17px}
+  .si-foot .si-id span {display:none}
+}
+@media(max-width:340px){.pinned .si-foot .si-id b {font-size:15px}}
+
+/* The first two stories lead the same grid. */
+@media(min-width:901px){
+  #investigative .cards {grid-template-columns:repeat(6,minmax(0,1fr))}
+  #investigative .cards > * {grid-column:span 2}
+  #investigative .cards > :nth-child(-n+2) {grid-column:span 3}
+  #investigative .cards > :nth-child(-n+2) h3 {font-size:clamp(25px,2.1vw,33px);line-height:1.1;letter-spacing:-.025em}
+}
+
+/* Long lists start folded on phones only. */
+.fold-more {display:none}
+@media(max-width:700px){
+  .is-folded {display:none!important}
+  .fold-more:not([hidden]) {display:block;width:100%;min-height:48px;margin-top:18px;font:600 16px/1.2 var(--sans);color:var(--ink);background:none;border:1px solid var(--line-strong);cursor:pointer}
+}
+
+/* A compact consent notice leaves more of the opening photo visible. */
+body.in-story-intro #visit-notice p {font:inherit;margin-bottom:8px}
+@media(max-width:800px){body.in-story-intro #visit-notice {padding:11px 13px}}

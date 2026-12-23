@@ -62,7 +62,7 @@
       // A choice still applies to the current page when storage is unavailable.
     }
     notice.hidden = true;
-    settings.focus();
+    settings.focus({preventScroll: true});
   }
 
   settings.addEventListener('click', () => {
