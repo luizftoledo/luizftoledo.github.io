@@ -1,6 +1,5 @@
-// Apresentação da redação: sobrevoo, primeiro passo e primeira tela. Aparece só na primeira visita.
+// Apresentação da redação: sobrevoo, primeiro passo e primeira tela. Aparece sempre que a página carrega.
 (() => {
-  const KEY = 'lft-redacao-tutorial';
   const touch = matchMedia('(pointer: coarse)').matches;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const text = {
@@ -63,7 +62,6 @@
     box?.remove(); box = null;
     const game = window.__newsroom3D;
     if (game.getState().aerialMode) game.aerial(false);
-    try { localStorage.setItem(KEY, '1'); } catch {}
   }
 
   async function start() {
@@ -109,9 +107,7 @@
     document.querySelector('.scene-menu').prepend(again);
     document.getElementById('scene-options').addEventListener('toggle', () => { again.textContent = lang().again; });
     again.textContent = lang().again;
-    let seen = false;
-    try { seen = localStorage.getItem(KEY) === '1'; } catch {}
-    if (!seen) start();
+    start();
   }
   ready();
 })();
