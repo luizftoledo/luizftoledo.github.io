@@ -1,0 +1,49 @@
+/* Tela de abertura dos jogos do portfólio */
+@font-face{font-family:Bungee;src:url(images/hd2d/fonts/bungee-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Anton;src:url(images/hd2d/fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lilita;src:url(images/hd2d/fonts/lilita-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:NewsreaderJ;src:url(images/hd2d/fonts/newsreader-latin-400-normal.woff2) format("woff2");font-display:swap}
+#abertura{position:fixed;inset:0;z-index:60;overflow:hidden;background:#0c0a0e;color:#fff;cursor:pointer;transition:opacity .7s,visibility .7s}
+#abertura.fim{opacity:0;visibility:hidden;pointer-events:none}
+#abertura .arte{position:absolute;inset:-3%;background:var(--arte) var(--foco,50% 60%)/cover;animation:abre 26s ease-in-out infinite alternate}
+@keyframes abre{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,-1.4%)}}
+#abertura::after{content:"";position:absolute;inset:0;background:var(--luz)}
+#abertura canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#abertura .txt{position:absolute;z-index:2;left:clamp(22px,5vw,84px);bottom:clamp(34px,8vh,90px);max-width:min(640px,calc(100vw - 44px));display:grid;gap:18px;justify-items:start}
+#abertura h1{margin:0;font-weight:400;line-height:.95}
+#abertura p{margin:0;max-width:32ch;font:400 clamp(19px,1.7vw,25px)/1.38 NewsreaderJ,Georgia,serif;text-shadow:0 1px 12px #000c}
+#abertura button{cursor:pointer;border:0;font:inherit}
+#abertura button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#abertura small{font:400 15px/1.4 NewsreaderJ,Georgia,serif;opacity:.86}
+body.abrindo .audio-ctl,body.abrindo .quit-link{z-index:70}
+body.abrindo [class*=theme-toggle],body.abrindo [id*=theme-toggle],body.abrindo #themeToggle{display:none!important}
+
+/* Route 26: placa de estrada */
+.a-route{--luz:linear-gradient(12deg,#07130ff0 0,#07130f99 32%,#0000 62%)}
+.a-route h1{font-family:Bungee;font-size:clamp(46px,7.4vw,112px);background:#146b4a;padding:.2em .3em .16em;border-radius:.14em;box-shadow:inset 0 0 0 .045em #146b4a,inset 0 0 0 .085em #fff,0 .12em .4em #0009;animation:placa 1s cubic-bezier(.2,1.5,.4,1) both;transform-origin:50% 100%}
+.a-route h1 span{display:block;font-size:.3em;letter-spacing:.06em;margin-bottom:.1em}
+@keyframes placa{from{transform:rotate(-7deg) scale(.9);opacity:0}}
+#abertura.a-route button{background:#ffd23f;color:#17211c;font:400 19px Bungee;padding:16px 26px 14px;border-radius:9px;box-shadow:0 5px 0 #a87500}
+#abertura.a-route button:hover{transform:translateY(2px);box-shadow:0 3px 0 #a87500}
+
+/* Palace of Secrets: recorte de jornal */
+.a-palace{--foco:72% 60%;--luz:linear-gradient(90deg,#09020580 0,#0000 60%),linear-gradient(0deg,#090205e8 0,#0000 60%)}
+.a-palace h1{font-family:Anton;text-transform:uppercase;font-size:clamp(58px,9.6vw,150px);display:grid;justify-items:start;transform:rotate(-4deg);transform-origin:0 100%;margin-bottom:12px}
+.a-palace h1 span{padding:.03em .16em .07em;animation:corta .55s cubic-bezier(.2,.9,.2,1) both}
+.a-palace h1 span:nth-child(1){background:#fff;color:#0c0608;clip-path:polygon(0 6%,98% 0,100% 94%,2% 100%)}
+.a-palace h1 span:nth-child(2){background:#0c0608;font-size:.46em;margin:-.1em 0 -.12em 1.1em;z-index:1;animation-delay:.15s}
+.a-palace h1 span:nth-child(3){background:#d5122b;clip-path:polygon(2% 0,100% 7%,97% 100%,0 93%);animation-delay:.28s}
+@keyframes corta{from{transform:translateX(-120%)}}
+#abertura.a-palace button{background:#d5122b;color:#fff;font:400 25px Anton;letter-spacing:.02em;padding:11px 32px 14px;clip-path:polygon(0 0,100% 9%,96% 100%,3% 92%)}
+#abertura.a-palace button:hover{background:#fff;color:#0c0608}
+
+/* Journalism Valley: tábua de fazenda */
+.a-valley{--foco:58% 62%;--luz:linear-gradient(14deg,#1c0d05f2 0,#1c0d0590 32%,#0000 62%)}
+.a-valley h1{font-family:Lilita;font-size:clamp(50px,7.8vw,120px);color:#fff3cf;background:repeating-linear-gradient(178deg,#8d5528 0 .29em,#7e4a21 .3em .31em,#99602f .32em .58em,#74421c .59em .6em);padding:.16em .3em .22em;border-radius:.1em;box-shadow:inset 0 0 0 .05em #4b2810,0 .1em .4em #0009;text-shadow:0 .045em 0 #4b2810;transform:rotate(-1.4deg);animation:balanca 5s ease-in-out infinite alternate;transform-origin:50% 0}
+.a-valley h1 span{display:block}
+@keyframes balanca{to{transform:rotate(.9deg)}}
+#abertura.a-valley button{background:#f3b736;color:#3a1d08;font:400 25px Lilita;padding:13px 30px;border-radius:12px;box-shadow:0 5px 0 #9b6206}
+#abertura.a-valley button:hover{transform:translateY(2px);box-shadow:0 3px 0 #9b6206}
+@media(max-width:640px){#abertura .arte{inset:-3% -3% 18%}.a-palace .arte{background-position:86% 60%}#abertura::after{background:linear-gradient(0deg,var(--base) 24%,#0000 66%)}.a-route{--base:#07130f}.a-palace{--base:#090205}.a-valley{--base:#1c0d05}#abertura .txt{bottom:30px;gap:15px}}
+@media(max-height:480px){#abertura .txt{gap:10px;bottom:16px}#abertura h1{font-size:44px}#abertura small{display:none}}
+@media(prefers-reduced-motion:reduce){#abertura *,#abertura{animation:none!important;transition:none!important}}
