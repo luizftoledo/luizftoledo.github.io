@@ -68,7 +68,7 @@
   var BBCPT = 'https://www.bbc.com/portuguese/articles/';
   var SECTIONS = {
     archive: {
-      label: 'Reporting archive', title: 'Reporting archive', href: 'reportagens/'
+      label: 'Reporting archive', title: 'Reporting archive', href: document.documentElement.lang.toLowerCase().startsWith('pt') ? 'reportagens/pt.html' : 'reportagens/'
     },
     videos: {
       label: 'Video reporting', kicker: 'On air', title: 'Video reporting', anchor: '#short-videos',
@@ -676,7 +676,7 @@
     var g = ctx.createRadialGradient(p[0] - 4, p[1] - 5, 1, p[0], p[1], r);
     g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.35, 'rgba(180,230,255,.35)'); g.addColorStop(.75, 'rgba(230,160,255,.28)'); g.addColorStop(1, 'rgba(120,200,220,.55)');
     ell(p[0], p[1], r, r, g); ctx.strokeStyle = P.night ? 'rgba(220,240,255,.8)' : 'rgba(35,38,46,.55)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.stroke();
-    ctx.fillStyle = P.night ? '#e7e9ee' : '#23262e'; ctx.font = '700 6px "DM Mono",monospace'; ctx.fillText('AI', p[0] - 3.8, p[1] + 2.4);
+    ctx.fillStyle = P.night ? '#e7e9ee' : '#23262e'; ctx.font = '700 6px "DM Mono",monospace'; ctx.fillText(translate('AI'), p[0] - 3.8, p[1] + 2.4);
     bubble.px = bx; bubble.py = by; bubble.pz = z;
   }
 
