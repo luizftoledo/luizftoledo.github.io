@@ -76,8 +76,10 @@
       clearTimeout(timeout);
       clearInterval(timer);
       player?.destroy();
-      box.replaceChildren();
-      box.style.visibility = 'hidden';
+      if (box) {
+        box.replaceChildren();
+        box.style.visibility = 'hidden';
+      }
       card.classList.remove('streaming');
       bar.style.transform = 'scaleX(0)';
     };

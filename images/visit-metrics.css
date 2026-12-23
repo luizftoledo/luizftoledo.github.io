@@ -40,3 +40,7 @@
 .visit-notice[hidden] {
   display: none;
 }
+/* Keep the consent notice clear of the theme toggle. */
+@media (min-width: 601px) {
+  body:has(.site-theme-toggle) .visit-notice { inset-block-end: 4.75rem; }
+}
