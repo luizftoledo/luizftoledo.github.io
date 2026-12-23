@@ -15,7 +15,14 @@
     // Celular: reduz as texturas pela metade ao abrir, para a página não estourar a memória e recarregar sozinha.
     if((matchMedia('(pointer: coarse)').matches||innerWidth<=820)&&window.createImageBitmap){
       const original=window.createImageBitmap.bind(window);
-      window.createImageBitmap=async(source,...args)=>{
+      let queue=Promise.resolve();
+      // Uma imagem por vez: abrir todas juntas é o pico que derruba o navegador.
+      window.createImageBitmap=(source,...args)=>{
+        const job=queue.then(()=>shrink(source,...args));
+        queue=job.catch(()=>{});
+        return job;
+      };
+      const shrink=async(source,...args)=>{
         const image=await original(source,...args);
         const side=Math.max(image.width,image.height);
         if(!(source instanceof Blob)||side<=512)return image;
@@ -29,9 +36,23 @@
       };
     }
   </script>
-  <script type="module" crossorigin src="./assets/index-BveLPsyH.js?v=tutorial"></script>
-  <link rel="stylesheet" href="./tutorial.css?v=1">
-  <script defer src="./tutorial.js?v=2"></script>
+  <script>
+    // Se o aparelho derrubar a cena (comum ao trocar de aplicativo), reabre sozinho em vez de mostrar erro.
+    window.reabrirCena=()=>{
+      try{
+        const now=Date.now(),recent=JSON.parse(sessionStorage.getItem('reabriu')||'[]').filter(t=>now-t<180000);
+        if(recent.length>2)return false;
+        sessionStorage.setItem('reabriu',JSON.stringify([...recent,now]));
+        sessionStorage.setItem('sem-tutorial','1');
+      }catch{return false}
+      const go=()=>location.reload();
+      if(document.hidden)document.addEventListener('visibilitychange',go,{once:true});else setTimeout(go,300);
+      return true;
+    };
+  </script>
+  <script type="module" crossorigin src="./assets/index-BveLPsyH.js?v=leve"></script>
+  <link rel="stylesheet" href="./tutorial.css?v=2">
+  <script defer src="./tutorial.js?v=3"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-T7-h_yGQ.css">
 </head>
 <body>
@@ -44,7 +65,7 @@
   <div id="loader-overlay" aria-labelledby="loader-title">
     <div class="load-head">
       <span class="load-mark" aria-hidden="true">LFT<span>.</span></span>
-      <a id="load-exit" href="../"><span lang="en">Standard portfolio</span><span lang="pt">Portfólio padrão</span> ↗</a>
+      <a id="load-exit" href="../traditional-portfolio.html"><span lang="en">Standard portfolio</span><span lang="pt">Portfólio padrão</span> ↗</a>
     </div>
     <div class="load-copy">
       <p class="load-category"><span lang="en">3D journalism portfolio</span><span lang="pt">Portfólio jornalístico em 3D</span></p>
@@ -62,7 +83,7 @@
     </div>
   </div>
   <script>
-    if(document.documentElement.lang==='pt-BR')document.querySelector('#load-exit').href='../pt.html';if(document.documentElement.lang==='pt-BR')document.addEventListener('DOMContentLoaded',()=>{document.querySelector('#btn-open-resume')?.setAttribute('href','../curriculo.html')});
+    if(document.documentElement.lang==='pt-BR')document.querySelector('#load-exit').href='../portfolio-tradicional.html';if(document.documentElement.lang==='pt-BR')document.addEventListener('DOMContentLoaded',()=>{document.querySelector('#btn-open-resume')?.setAttribute('href','../curriculo.html')});
     const screenLoader=document.querySelector('#loader-overlay');
     setTimeout(()=>{
       if(!screenLoader.classList.contains('hidden'))screenLoader.classList.add('load-slow');
@@ -81,7 +102,7 @@
         <p class="brand-role" id="brand-role">3D journalism portfolio</p>
       </div>
     </div>
-    <a class="action-btn editorial-panel standard-portfolio" id="standard-portfolio" href="../#newsroom">Standard portfolio</a>
+    <a class="action-btn editorial-panel standard-portfolio" id="standard-portfolio" href="../traditional-portfolio.html#newsroom">Standard portfolio</a>
   </header>
 
   <aside id="guide" aria-labelledby="guide-heading" hidden>
@@ -135,7 +156,7 @@
           <button type="button" class="mon-link-btn" id="btn-back-subpage" hidden>← Back</button>
           <button type="button" class="mon-link-btn" id="btn-toggle-fullsite">Full page</button>
           <button type="button" class="mon-link-btn lang-btn" id="btn-modal-lang" title="Mudar idioma">Português</button>
-          <a class="mon-link-btn ext-desktop-only" id="btn-ext-open" href="../" target="_blank" rel="noopener">New tab ↗</a>
+          <a class="mon-link-btn ext-desktop-only" id="btn-ext-open" href="../traditional-portfolio.html" target="_blank" rel="noopener">New tab ↗</a>
           <button type="button" class="back-3d-btn" id="btn-close-screen">← Back to 3D</button>
         </div>
       </div>

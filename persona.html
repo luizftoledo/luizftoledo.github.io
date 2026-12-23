@@ -248,7 +248,7 @@
     <button id="muteBtn" aria-label="mute">♪</button>
     <input id="volRange" type="range" min="0" max="100" value="60" aria-label="volume">
   </div>
-  <a class="quit-link" href="index.html">&larr; PORTFOLIO</a>
+  <a class="quit-link" href="traditional-portfolio.html">&larr; PORTFOLIO</a>
 
   <div class="screen-wrap">
     <canvas id="screen" width="1024" height="768"></canvas>
@@ -1413,12 +1413,12 @@
       if (!p) return;
       if (p === 'left' || p === 'right') { game.winSel ^= 1; return; }
       if (p && p.act === 'win') {
-        if (p.data === 'exit') window.location.href = 'index.html';
+        if (p.data === 'exit') window.location.href = 'traditional-portfolio.html';
         else { resetRun(); game.state = 'world'; }
         return;
       }
       if (isA(p)) {
-        if (game.winSel === 0) window.location.href = 'index.html';
+        if (game.winSel === 0) window.location.href = 'traditional-portfolio.html';
         else { resetRun(); game.state = 'world'; }
       }
     }

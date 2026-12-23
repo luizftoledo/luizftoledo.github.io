@@ -1,9 +1,11 @@
-#tutorial{position:fixed;inset:0;z-index:60;pointer-events:none;color:#fff}
-.tut-say{position:absolute;left:50%;top:max(18px,env(safe-area-inset-top));translate:-50% 0;width:min(560px,calc(100vw - 32px));display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px;background:#0f1013;border-radius:4px}
+#tutorial{position:fixed;inset:0;z-index:60;color:#fff;cursor:pointer}#tutorial.free{pointer-events:none}
+.tut-say{position:absolute;left:50%;top:max(18px,env(safe-area-inset-top));translate:-50% 0;width:min(560px,calc(100vw - 32px));padding:18px 20px 8px;pointer-events:auto;background:#0f1013;border-radius:4px}
 .tut-say.in{animation:tut-in .45s ease-out}
 @keyframes tut-in{from{opacity:.2;transform:translateY(-10px)}}
 .tut-say p{margin:0;font:500 clamp(21px,2.4vw,28px)/1.18 Newsreader,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
-.tut-say button{pointer-events:auto;flex:none;min-height:44px;padding:0 4px;border:0;background:none;color:#fff;font:600 16px/1 "Schibsted Grotesk",system-ui,sans-serif;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.tut-row{display:flex;justify-content:space-between;gap:20px;margin-top:6px}
+.tut-say button.tut-next{text-decoration:none;color:#ffd23f}.tut-say .tut-next::after{content:' →'}
+.tut-say button{flex:none;min-height:44px;padding:0 4px;border:0;background:none;color:#fff;font:600 16px/1 "Schibsted Grotesk",system-ui,sans-serif;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
 .tut-hand{position:absolute;left:0;top:0;transition:transform .35s ease-out}
 .tut-hand[hidden]{display:none}
 .tut-hand i{position:absolute;width:76px;height:76px;margin:-38px;border:4px solid #fff;border-radius:50%;animation:tut-ring 1.5s ease-out infinite}
