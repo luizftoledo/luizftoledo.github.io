@@ -148,3 +148,8 @@ c.__draw=t=>{on=false;draw(t)}}
 
 // Endereços antigos (…/#awards, …/pt.html#globies-2026) continuam valendo: levam ao portfólio tradicional.
 {const go=()=>{const id=decodeURIComponent(location.hash.slice(1));if(id&&!document.getElementById(id))location.replace(TR('portfolio-tradicional.html','traditional-portfolio.html')+location.hash)};go();addEventListener('hashchange',go)}
+
+// Vídeo da Fiquem Sabendo: o YouTube só carrega quando a cena aparece, sem som.
+document.querySelectorAll('.yt').forEach(e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;new IntersectionObserver((n,o)=>{if(!n[0].isIntersecting)return;o.disconnect();const v=e.dataset.yt,f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${v}?autoplay=1&mute=1&loop=1&playlist=${v}&playsinline=1&rel=0&hl=${TR('pt-BR','en')}`;f.title=e.dataset.t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';e.append(f)},{threshold:.35}).observe(e)});
+// Menu
+{const m=document.querySelector('.mn');addEventListener('click',e=>{if(m.open&&(!m.contains(e.target)||e.target.closest('nav a')))m.open=false});addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})}
