@@ -355,11 +355,3 @@ body.in-story-intro #visit-notice {
 /* A compact consent notice leaves more of the opening photo visible. */
 body.in-story-intro #visit-notice p {font:inherit;margin-bottom:8px}
 @media(max-width:800px){body.in-story-intro #visit-notice {padding:11px 13px}}
-
-/* Latest stories: headlines only, ahead of the lead investigation. */
-.latest {margin-bottom:44px}
-.latest-title {font:600 16px/1.3 var(--sans);margin-bottom:12px}
-.latest-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
-.latest h4 {font:500 clamp(21px,1.6vw,25px)/1.17 var(--serif);letter-spacing:-.02em;margin-bottom:9px;text-wrap:pretty}
-.latest .card-content {display:flex;flex-direction:column;height:100%}
-@media(max-width:900px) {.latest-grid {grid-template-columns:1fr}.latest .card-article {padding-block:16px 20px}}
