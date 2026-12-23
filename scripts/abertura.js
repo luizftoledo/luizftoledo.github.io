@@ -1,9 +1,9 @@
 /* Abertura em tela cheia. O começo de jogo continua sendo o do próprio jogo (tecla A). */
 (()=>{
 const J={
- pokemon:{c:'a-route',arte:'reporterTitle-v5',h:'<span>Route</span>26',p:'Criaturas nasceram das falhas nos arquivos públicos. Encontre três pistas, registre três espécies e volte com a matéria.',b:'Começar',s:'Setas ou WASD para andar. Enter para agir.',cor:'255,232,130',v:-.25},
- persona:{c:'a-palace',arte:'personaTitle',h:'<span>Palace</span><span>of</span><span>Secrets</span>',p:'Find three seals, take the dossier from the vault and get out before the guards see you.',b:'Break in',s:'Arrows or WASD to move. Enter to act or hide.',cor:'255,70,70',v:-.5},
- stardew:{c:'a-valley',arte:'stardewTitle',h:'<span>Journalism</span><span>Valley</span>',p:'Plant stories, water your sources and publish four of them. Three rare documents are hidden in the cave.',b:'Start the day',s:'Arrows or WASD to move. Enter to use a tool.',cor:'255,214,120',v:-.2}
+ pokemon:{c:'a-route',arte:'reporterTitle-v5',h:'<span>Route</span>26',p:'Criaturas nasceram das falhas nos arquivos públicos. Encontre três pistas, registre três espécies e volte com a matéria.',b:'Começar',s:'Setas para andar, Shift para correr. Na batalha, aperte Enter quando o anel fechar.',cor:'255,232,130',v:-.25},
+ persona:{c:'a-palace',arte:'personaTitle',h:'<span>Palace</span><span>of</span><span>Secrets</span>',p:'Find three seals, take the dossier from the vault and get out before the guards see you.',b:'Break in',s:'Arrows to move, Shift to run. Enter to hide or strike from behind.',cor:'255,70,70',v:-.5},
+ stardew:{c:'a-valley',arte:'stardewTitle',h:'<span>Journalism</span><span>Valley</span>',p:'Plant stories, water your sources and publish four of them. Three rare documents are hidden in the cave.',b:'Start the day',s:'Arrows to move, Shift to run. Hold Enter to keep working.',cor:'255,214,120',v:-.2}
 };
 const nome=location.pathname.split('/').pop().replace('.html',''),j=J[nome];if(!j)return;
 const t=document.createElement('section');t.id='abertura';t.className=j.c;t.setAttribute('aria-label',document.title);

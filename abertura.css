@@ -47,3 +47,7 @@ body.abrindo [class*=theme-toggle],body.abrindo [id*=theme-toggle],body.abrindo 
 @media(max-width:640px){#abertura .arte{inset:-3% -3% 18%}.a-palace .arte{background-position:86% 60%}#abertura::after{background:linear-gradient(0deg,var(--base) 24%,#0000 66%)}.a-route{--base:#07130f}.a-palace{--base:#090205}.a-valley{--base:#1c0d05}#abertura .txt{bottom:30px;gap:15px}}
 @media(max-height:480px){#abertura .txt{gap:10px;bottom:16px}#abertura h1{font-size:44px}#abertura small{display:none}}
 @media(prefers-reduced-motion:reduce){#abertura *,#abertura{animation:none!important;transition:none!important}}
+
+/* Os jogos têm luz própria: o botão de tema só cobria o canto da tela */
+.site-theme-toggle{display:none!important}
+.kbd-bar{font-size:9px!important;line-height:1.9!important}

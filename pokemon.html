@@ -280,8 +280,9 @@
   <script src="scripts/hd2d-art.js?v=lighting-audio-7"></script>
   <link rel="stylesheet" href="game-layout.css?v=7">
   <script src="scripts/game-layout.js?v=1" defer></script>
-  <link rel="stylesheet" href="abertura.css?v=1">
-  <script src="scripts/abertura.js?v=1" defer></script>
+  <link rel="stylesheet" href="abertura.css?v=2">
+  <script src="scripts/abertura.js?v=2" defer></script>
+  <script src="scripts/game-extras.js?v=1"></script>
   <script src="scripts/game-expansion.js?v=5"></script>
 </head>
 
@@ -317,7 +318,7 @@
     </div>
   </div>
 
-  <div class="kbd-bar">M: MAPA &nbsp;·&nbsp; ARROWS/WASD move &nbsp;·&nbsp; Z/ENTER = A &nbsp;·&nbsp; X/ESC = CADERNO · V = PISTAS &nbsp;·&nbsp; F fullscreen</div>
+  <div class="kbd-bar">M: MAPA &nbsp;·&nbsp; SETAS/WASD andar &nbsp;·&nbsp; SHIFT correr &nbsp;·&nbsp; Z/ENTER agir &nbsp;·&nbsp; X/ESC caderno · V pistas &nbsp;·&nbsp; F tela cheia</div>
 
   <audio id="mGrass" src="grass_route.m4a" loop preload="auto"></audio>
   <audio id="mBattle" src="pkost_music.mp3" loop preload="auto"></audio>
@@ -834,8 +835,8 @@
 
     const REDACAO = { x: 9, y: 2, w: 5, h: 4, doorX: 11, doorY: 5, exitX: 11, exitY: 6 };
     const SHOP_ITEMS = [
-      { key: 'coffee', name: 'COFFEE', price: 45, desc: 'Restores 25 HP.' },
-      { key: 'espresso', name: 'ESPRESSO', price: 65, desc: 'Restores 5 PP.' }
+      { key: 'coffee', name: 'CAFE', price: 45, desc: 'Recupera 25 HP.' },
+      { key: 'espresso', name: 'EXPRESSO', price: 65, desc: 'Recupera 5 PP.' }
     ];
 
     /* =====================================================================
@@ -873,7 +874,7 @@
     }
 
     function gainXp(amount) {
-      const lines = ['Gained ' + amount + ' EXP.'];
+      const lines = ['Ganhou ' + amount + ' EXP.'];
       game.xp += amount;
       while (game.xp >= game.nextXp) {
         game.xp -= game.nextXp;
@@ -881,7 +882,7 @@
         game.maxhp += 4;
         game.hp = Math.min(game.maxhp, game.hp + 4);
         game.nextXp = xpToNext(game.level);
-        lines.push('Level rose to Lv' + game.level + '!');
+        lines.push('Subiu para o Lv' + game.level + '!');
       }
       return lines;
     }
@@ -908,13 +909,13 @@
         toggleFullscreen();
         return;
       }
-      const k = KEYMAP[e.key];
+      const k = KEYMAP[e.key] || KEYMAP[e.key.toLowerCase()];
       if (!k) return;
       e.preventDefault();
       if (!keys[k]) pressQueue.push(k);
       keys[k] = true;
     });
-    window.addEventListener('keyup', e => { const k = KEYMAP[e.key]; if (k) keys[k] = false; });
+    window.addEventListener('keyup', e => { const k = KEYMAP[e.key] || KEYMAP[e.key.toLowerCase()]; if (k) keys[k] = false; });
 
     document.querySelectorAll('.dpad button').forEach(btn => {
       const dir = btn.dataset.dir;
@@ -1067,7 +1068,7 @@
 
     function finishStep() {
       GameAudio.sound(['path','bridge'].includes(tileAt(game.px,game.py))?'step-stone':'step-grass',{gain:.22,rate:game.step%2?1.04:.96});
-      game.step++;saveCase();
+      game.step++;PASSO.conta();saveCase();
       /* pokébola no chão? */
       const ball = BALLS.find(b => b.x === game.px && b.y === game.py && !game.balls[b.x + ',' + b.y]);
       if (ball) {
@@ -1075,8 +1076,8 @@
         game.items[ball.item]++;
         playSfx('item');
         showMsg(ball.item === 'coffee'
-          ? ['You found a COFFEE!', '(Restores 25 HP in battle.)']
-          : ['You found an ESPRESSO!', '(Restores 5 PP to every', 'move in battle.)']);
+          ? ['Voce achou um CAFE!','(Recupera 25 HP na batalha.)']
+          : ['Voce achou um EXPRESSO!','(Recupera 5 PP de cada','recurso na batalha.)']);
         return;
       }
       if (tileAt(game.px, game.py) === 'tall') {
@@ -1120,7 +1121,7 @@
       if (p === 'note' || isB(p)) { game.state = 'dex'; game.dexSel = 0; return; }
 
       if (game.moving) {
-        game.moveT += dt * 5.2;
+        game.moveT += dt * PASSO.ritmo(dt, true);
         if (game.moveT >= 1) { game.moving = false; game.moveT = 0; finishStep(); }
       } else {
         if (p === 'up' || keys.up) tryMove(0, -1, 'up');
@@ -1128,6 +1129,7 @@
         else if (p === 'left' || keys.left) tryMove(-1, 0, 'left');
         else if (p === 'right' || keys.right) tryMove(1, 0, 'right');
       }
+      PASSO.ritmo(dt, game.moving);
       if (game.rustle) { game.rustle.t += dt * 3; if (game.rustle.t > 1) game.rustle = null; }
     }
 
@@ -1298,7 +1300,7 @@
       poison: 'confuso',
       freeze: 'hesitante'
     };
-    const STATUS_SHORT = { paralysis: 'PARA', sleep: 'SLP', burn: 'BRN', poison: 'PSN', freeze: 'FRZ' };
+    const STATUS_SHORT = { paralysis: 'PARA', sleep: 'SONO', burn: 'QUEIMA', poison: 'DUVIDA', freeze: 'TRAVA' };
 
     function typeMult(moveType, targetType) {
       return (TYPE_EFFECTS[moveType] && TYPE_EFFECTS[moveType][targetType]) || 1;
@@ -1418,7 +1420,7 @@
       game.redacao = null;
       game.state = 'world';
       playMusic(mGrass);
-      showMsg(['You whited out...', 'The REDACAO desk restored', 'your HP and PP.', 'Back to the story.']);
+      showMsg(['Voce perdeu o folego...','A REDACAO recuperou','seu HP e seu PP.','De volta a apuracao.']);
     }
 
     function battleReward(b) {
@@ -1434,7 +1436,7 @@
       if(b.sp.id==='LAIDENY'&&b.ehp<=0)game.caseBossSolved=true;
       const money = battleReward(b);
       game.money += money;
-      return ['Earned R$' + money + '.'].concat(gainXp(battleXp(b)));
+      return ['Recebeu R$' + money + '.'].concat(gainXp(battleXp(b)));
     }
 
     const SPECIES_ACTIONS={"BADSCAN": {"name": "ORELHADA", "weak": "FOTOGRAFAR"}, "REDACTOR": {"name": "MANCHA DE TINTA", "weak": "DOCUMENTAR"}, "PAYWALL": {"name": "CASCO FECHADO", "weak": "DOCUMENTAR"}, "BOTFARM": {"name": "ECO AGUDO", "weak": "CONFERIR"}, "LOBBYIST": {"name": "FINTA DE CAUDA", "weak": "CONFERIR"}, "PRESSSEC": {"name": "GRITO REPETIDO", "weak": "CONFERIR"}, "SHREDDER": {"name": "CORTE DE PAPEL", "weak": "FOTOGRAFAR"}, "DEEPFAKE": {"name": "REFLEXO DUPLO", "weak": "CONFERIR"}, "LAIDENY": {"name": "ROLAGEM DE ARMADURA", "weak": "CONTESTAR"}};
@@ -1461,7 +1463,7 @@
 
     function doAttack(mi) {
       const b = game.battle, m = MOVES[mi];
-      if (game.pp[mi] <= 0) { bmsg(['No uses left for ' + m.name + '!', 'Drink an ESPRESSO to', 'restore your moves.'], 'menu'); return; }
+      if (game.pp[mi] <= 0) { bmsg(['Sem uso para ' + m.name + '!','Tome um EXPRESSO para','recuperar os recursos.'], 'menu'); return; }
       if (statusBlocks('player', 'enemy')) return;
       game.pp[mi]--;
       b.lungeT = 1;
@@ -1470,24 +1472,24 @@
     }
 
     function resolveAttack() {
-      const b = game.battle, m = MOVES[b.fx.mi];
+      const b = game.battle, m = MOVES[b.fx.mi], sharp = b.fx.timing === 1;
       b.fx = null;
       const base = m.dmg[0] + Math.floor(Math.random() * (m.dmg[1] - m.dmg[0] + 1));
       const mult = typeMult(m.type, b.sp.type);
-      const dmg = Math.max(1, Math.round((base + Math.max(0, game.level - 8)) * mult));
+      const dmg = Math.max(1, Math.round((base + Math.max(0, game.level - 8)) * mult * (sharp ? 1.4 : 1)));
       b.ehp = Math.max(0, b.ehp - dmg);
       b.eFlashT = 1;
       GameAudio.sound(m.fx==='rain'?'camera':m.fx==='flash'?'spell':m.fx==='stamp'?'impact':'pickup',{gain:.8});
-      const lines = ['Recurso: '+m.name+'!', 'Resistencia reduzida em '+dmg+'.'];
+      const lines = [sharp ? 'NA HORA CERTA! '+m.name : 'Recurso: '+m.name+'!', 'Resistencia reduzida em '+dmg+'.'];
       const eff = effectivenessLine(mult);
       if (eff) lines.push(eff);
       if (b.ehp <= 0) {
         const rewards = grantBattleRewards(b);
-        bmsg(['You used ' + m.name + '!', b.sp.name+' foi compreendido.', 'A apuracao avancou.'].concat(rewards), 'flee');
+        bmsg([(sharp ? 'NA HORA CERTA! ' : 'Recurso: ') + m.name, b.sp.name+' foi compreendido.', 'A apuracao avancou.'].concat(rewards), 'flee');
       } else {
         applyStatus('enemy', m.status, m.statusChance, lines);
         const fainted = residualStatus('enemy', lines);
-        if (fainted) lines.push(b.sp.name + ' collapsed under the record.', ...grantBattleRewards(b));
+        if (fainted) lines.push(b.sp.name + ' cedeu aos registros.', ...grantBattleRewards(b));
         bmsg(lines, fainted ? 'flee' : 'enemy');
       }
     }
@@ -1529,7 +1531,7 @@
       } else {
         const l = FAIL_LINES[Math.floor(Math.random() * FAIL_LINES.length)]
           .map(s => s.replace('NAME', b.sp.name));
-        bmsg([...l, 'Weaken it and try again!'], 'enemy');
+        bmsg([...l, 'Reduza a resistencia antes.'], 'enemy');
       }
       b.foia = null;
     }
@@ -1537,17 +1539,17 @@
     function useBagItem(which) {
       const b = game.battle;
       if (which === 'coffee') {
-        if (game.items.coffee <= 0) { bmsg(['No coffee in the bag!', 'Find red balls on the route.'], 'menu'); return; }
+        if (game.items.coffee <= 0) { bmsg(['Sem cafe na bolsa!','Procure bolas vermelhas.'], 'menu'); return; }
         game.items.coffee--;
         game.hp = Math.min(game.maxhp, game.hp + 25);
         playSfx('item');
-        bmsg(['You drank strong coffee.', 'Credibility restored by 25!'], 'enemy');
+        bmsg(['Voce tomou um cafe forte.','Recuperou 25 de HP!'], 'enemy');
       } else {
-        if (game.items.espresso <= 0) { bmsg(['No espresso in the bag!', 'Find red balls on the route.'], 'menu'); return; }
+        if (game.items.espresso <= 0) { bmsg(['Sem expresso na bolsa!','Procure bolas vermelhas.'], 'menu'); return; }
         game.items.espresso--;
         MOVES.forEach((m, i) => game.pp[i] = Math.min(m.pp, game.pp[i] + 5));
         playSfx('item');
-        bmsg(['A double shot of espresso!', 'All moves restored 5 PP.'], 'enemy');
+        bmsg(['Expresso duplo!','Cada recurso ganhou 5 PP.'], 'enemy');
       }
     }
 
@@ -1571,7 +1573,13 @@
 
       if (b.phase === 'atkfx' && b.fx) {
         b.fx.t += dt;
-        if (b.fx.t >= .7) resolveAttack();
+        /* Toque na hora certa: quando o anel fecha no alvo, o recurso rende mais. */
+        const hit = popPress();
+        if (hit && b.fx.timing === undefined && b.fx.t > .12) {
+          b.fx.timing = Math.abs(b.fx.t - .56) <= .1 ? 1 : 0;
+          if (b.fx.timing) GameAudio.sound('success', { gain: .4, rate: 1.5 });
+        }
+        if (b.fx.t >= .72) resolveAttack();
         return;
       }
 
@@ -1638,7 +1646,7 @@
         if (b.sp.id === 'LAIDENY') bmsg(['SIGILO protege o portao.','Conclua o confronto.'], 'menu');
         else {
           playSfx('flee');
-          bmsg(['You got away safely.', '(The story can wait.)'], 'flee');
+          bmsg(['Voce saiu em seguranca.','(A pauta pode esperar.)'], 'flee');
         }
       }
     }
@@ -1676,6 +1684,11 @@
     function drawAttackFx(fx) {
       const t = fx.t / .7;             // 0..1
       const ex = 186, ey = 60;
+      { const left = Math.max(0, .56 - fx.t), done = fx.timing !== undefined;
+        g.save(); g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.arc(ex, ey, 17, 0, 7); g.stroke();
+        g.lineWidth = 2.5; g.strokeStyle = done ? (fx.timing ? '#ffe14d' : 'rgba(200,80,70,.7)') : left < .1 ? '#ffe14d' : '#7fd8ff';
+        g.beginPath(); g.arc(ex, ey, 17 + left * 62, 0, 7); g.stroke(); g.restore();
+        if (fx.timing === 1) textC('CERTO!', ex, ey - 34, '#ffe14d', 8); }
       g.save();
       if (fx.kind === 'question') {
         for (let i = 0; i < 3; i++) {
@@ -1883,8 +1896,8 @@
       } else if (b.phase === 'bag') {
         frame9(2, 142, 252, 48, { bg: '#f8f8f0' });
         const items = [
-          ['COFFEE x' + game.items.coffee, 'restores 25 HP'],
-          ['ESPRESSO x' + game.items.espresso, 'restores 5 PP to all moves']
+          ['CAFE x' + game.items.coffee, 'recupera 25 HP'],
+          ['EXPRESSO x' + game.items.espresso, 'recupera 5 PP de cada um']
         ];
         items.forEach(([label, sub], i) => {
           const y = 149 + i * 15;
@@ -1906,6 +1919,7 @@
         const pc = Math.round(catchChance(b) * 100);
         text('REGISTRO: ' + pc + '%', 8, 130, '#fff', 6);
       }
+      if (b.phase === 'atkfx' && b.fx && b.fx.timing === undefined) { text('Aperte A quando o anel fechar!', 14, 162, '#ffe680', 7); zone(0, 0, 256, 192, 'A'); }
     }
 
     /* =====================================================================
@@ -2000,7 +2014,7 @@
           game.tutorialDone = true;
           showMsg(
             ['Voce e reporter da vila.','Criaturas nasceram das falhas','nos arquivos: tinta, ecos e','registros trancados.'],
-            ['Registre 3 especies no caderno.','Na batalha, reduza a resistencia','e escolha ANOTAR. Cada especie','tem habito e fraqueza proprios.'],
+            ['Registre 3 especies no caderno.','Na batalha, reduza a resistencia','e escolha ANOTAR. Cada especie','tem fraqueza. Aperte A no anel!'],
             ['Encontre pistas no ARQUIVO,','SALA DE LEITURA e BOSQUE.','Depois investigue a ESTACAO','e volte a REDACAO. M: mapa.']
           );
         }
@@ -2061,7 +2075,7 @@
       const it = SHOP_ITEMS[idx];
       if (!it) return;
       if (game.money < it.price) {
-        showMsg(['Not enough R$.', it.name + ' costs R$' + it.price + '.', 'Win battles to fund', 'the next request.']);
+        showMsg(['Falta dinheiro.', it.name + ' custa R$' + it.price + '.','Venca batalhas para','bancar o proximo pedido.']);
         return;
       }
       game.money -= it.price;
@@ -2098,7 +2112,7 @@
       textC('NEWSROOM CENTER', 128, 22, '#c8d8e8', 5);
 
       frame9(10, 38, 236, 28, { bg: '#f8f8f0' });
-      text('HP and PP fully restored.', 18, 46, '#384878', 7);
+      text('HP e PP recuperados.', 18, 46, '#384878', 7);
       text('Balance R$' + game.money, 18, 56, '#388048', 6);
 
       px(18, 78, 90, 34, '#8a6848');

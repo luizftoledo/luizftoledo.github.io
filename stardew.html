@@ -240,8 +240,9 @@
   <script src="scripts/hd2d-art.js?v=lighting-audio-7"></script>
   <link rel="stylesheet" href="game-layout.css?v=7">
   <script src="scripts/game-layout.js?v=1" defer></script>
-  <link rel="stylesheet" href="abertura.css?v=1">
-  <script src="scripts/abertura.js?v=1" defer></script>
+  <link rel="stylesheet" href="abertura.css?v=2">
+  <script src="scripts/abertura.js?v=2" defer></script>
+  <script src="scripts/game-extras.js?v=1"></script>
   <script src="scripts/game-expansion.js?v=5"></script>
 </head>
 
@@ -275,7 +276,7 @@
     </div>
   </div>
 
-  <div class="kbd-bar">M: MAPA &nbsp;·&nbsp; ARROWS/WASD move &nbsp;·&nbsp; Z/ENTER use &nbsp;·&nbsp; C or 1-5 tools &nbsp;·&nbsp; I bag &nbsp;·&nbsp; X/ESC cancel</div>
+  <div class="kbd-bar">M: MAPA &nbsp;·&nbsp; ARROWS/WASD move &nbsp;·&nbsp; SHIFT run &nbsp;·&nbsp; Z/ENTER use (hold to repeat) &nbsp;·&nbsp; C or 1-5 tools &nbsp;·&nbsp; I bag &nbsp;·&nbsp; X/ESC cancel</div>
 
   <audio id="bgm" src="stardew_theme.m4a" loop preload="auto"></audio>
 
@@ -939,13 +940,13 @@
     };
     let pressQueue = [];
     window.addEventListener('keydown', e => {
-      const k = KEYMAP[e.key];
+      const k = KEYMAP[e.key] || KEYMAP[e.key.toLowerCase()];
       if (!k) return;
       e.preventDefault();
       if (!keys[k]) pressQueue.push(k);
       keys[k] = true;
     });
-    window.addEventListener('keyup', e => { const k = KEYMAP[e.key]; if (k) keys[k] = false; });
+    window.addEventListener('keyup', e => { const k = KEYMAP[e.key] || KEYMAP[e.key.toLowerCase()]; if (k) keys[k] = false; });
 
     document.querySelectorAll('.dpad button').forEach(btn => {
       const dir = btn.dataset.dir;
@@ -1081,6 +1082,23 @@
       sfx(72, .05);
     }
 
+    /* Lascas, gotas e valores saltam do ponto em que a ferramenta tocou. */
+    function pop(kind, label) {
+      const f = facingTile(); (game.pops ||= []).push({ x: f.x * T + 8, y: f.y * T + 8, kind, label, t: 0, s: Math.random() * 9 });
+    }
+    function drawPops(camX, camY) {
+      for (const o of game.pops || []) {
+        const x = o.x - camX, y = o.y - camY, k = o.t / 1.1;
+        const c = { terra: '#8a5a30', agua: '#7fd4ff', pedra: '#c3c6cc', folha: '#8fd05a', ouro: '#ffd84a' }[o.kind];
+        for (let i = 0; i < 9; i++) {
+          const a = o.s + i * .7, v = 9 + (i * 7 % 11), q = Math.min(1, o.t * 1.7);
+          if (q < 1) { g.globalAlpha = 1 - q; px(x + Math.cos(a) * v * q, y - 6 + Math.sin(a) * v * .5 * q - 16 * q + 24 * q * q, 2, 2, c); }
+        }
+        g.globalAlpha = Math.min(1, 2 - 2 * k);
+        if (o.label) { textC(o.label, x + 1, y - 17 - k * 15, '#2b1d12', 7); textC(o.label, x, y - 18 - k * 15, '#ffe680', 7); }
+        g.globalAlpha = 1;
+      }
+    }
     function spendEnergy(cost) {
       if (game.energy < cost) {
         say(['You are out of energy.', 'Even the coffee judges you.', 'Crawl into bed and sleep.']);
@@ -1127,7 +1145,7 @@
         if (game.map !== 'farm' || base !== 'soil') return toast("CAN'T TILL THAT");
         if (cell && cell.tilled) return toast('ALREADY TILLED');
         if (!spendEnergy(COST.till)) return;
-        game.farm[key] = { tilled: true, wet: false, crop: null };
+        game.farm[key] = { tilled: true, wet: false, crop: null }; pop('terra');
         sfx(50, .07, 'triangle');
         toast('PLOT OPENED. PITCH IT!');
         saveGame();
@@ -1135,7 +1153,7 @@
         if (!cell || !cell.tilled) return toast('TILL THE SOIL FIRST');
         if (cell.crop) return toast('ALREADY PLANTED');
         if (!(game.inv.seed > 0)) return toast('NO SEEDS! BUY AT THE STAND');
-        game.inv.seed--;
+        game.inv.seed--; pop('folha');
         if (game.inv.fertilizer > 0) {
           game.inv.fertilizer--;
           cell.crop = { stage: 1, watered: cell.wet };
@@ -1151,7 +1169,7 @@
         if (!cell || !cell.tilled) return toast('NOTHING TO WATER');
         if (cell.wet) return toast('ALREADY REPORTED TODAY');
         if (!spendEnergy(COST.water)) return;
-        cell.wet = true;
+        cell.wet = true; pop('agua');
         if (cell.crop) cell.crop.watered = true;
         sfx(60, .09, 'triangle');
         toast('WATERED = REPORTING DONE');
@@ -1166,7 +1184,7 @@
             pay *= 2; game.luckyPen = false;
             payLine = 'LUCKY PEN! Editor wires ' + pay + 'g!';
           }
-          game.gold += pay;
+          game.gold += pay; pop('ouro', '+' + pay + 'g');
           playJingle();
           say(['EXTRA! EXTRA! You publish:', '"' + HEADLINES[(game.published - 1) % HEADLINES.length] + '"', payLine, '(' + game.published + '/4 front pages)']);
           saveGame();
@@ -1174,7 +1192,7 @@
         }
         if (obj === 'stone') {
           if (!spendEnergy(COST.stone)) return;
-          delete game.objs.farm[key];
+          delete game.objs.farm[key]; pop('pedra');
           sfx(45, .08, 'triangle');
           toast('STONE CLEARED');
           saveGame();
@@ -1182,7 +1200,7 @@
         }
         if (obj === 'branch') {
           if (!spendEnergy(COST.branch)) return;
-          delete game.objs.farm[key];
+          delete game.objs.farm[key]; pop('terra');
           sfx(52, .07, 'triangle');
           toast('BRANCH CLEARED');
           saveGame();
@@ -1195,7 +1213,7 @@
         if (game.map !== 'cave') return toast('ONLY IN THE ARCHIVE');
         if (obj !== 'rock') return toast('SWING AT A ROCK');
         if (!spendEnergy(COST.rock)) return;
-        delete game.objs.cave[key];
+        delete game.objs.cave[key]; pop('pedra');
         sfx(43, .1, 'square');
         if (game.rareRocks[key]) {
           delete game.rareRocks[key];
@@ -1412,7 +1430,7 @@
 
     function finishStep() {
       GameAudio.sound(game.map==='cave'?'step-stone':'step-grass',{gain:.22,rate:game.step%2?1.04:.96});
-      game.step++;
+      game.step++;PASSO.conta();
       const found = itemAt(game.px, game.py);
       if (found) collectItem(found);
       const t = tileAt(game.px, game.py);
@@ -1472,7 +1490,7 @@
       else if (isA(p)) interact();
 
       if (game.moving) {
-        game.moveT += dt * 5.2;
+        game.moveT += dt * PASSO.ritmo(dt, true);
         if (game.moveT >= 1) { game.moving = false; game.moveT = 0; finishStep(); }
       } else {
         if (p === 'up' || keys.up) tryMove(0, -1, 'up');
@@ -1481,6 +1499,13 @@
         else if (p === 'right' || keys.right) tryMove(1, 0, 'right');
       }
 
+      PASSO.ritmo(dt, game.moving);
+      /* Segurar A repete a ferramenta: dá para arar e regar em sequência. */
+      if (keys.A && !game.moving && !game.msg && !game.confirm && !game.shop) {
+        game.holdA = (game.holdA || 0) + dt;
+        if (game.holdA > .42) { const f = facingTile(); if (smartTool(f.x, f.y) !== null) interact(); game.holdA = .18; }
+      } else game.holdA = 0;
+      if (game.pops) { for (const o of game.pops) o.t += dt; game.pops = game.pops.filter(o => o.t < 1.1); }
       if (game.toast) { game.toast.t += dt; if (game.toast.t > 1.3) game.toast = null; }
     }
 
@@ -1597,6 +1622,7 @@
 
       hd.atmosphere(game.animClock,game.map==='cave'?'cave':'farm',camX,camY,game.map==='cave'?[{x:wx-camX+8,y:wy-camY+7,r:48,color:'#f9da9d',alpha:.23}]:[{x:4*T-camX+41,y:2*T-camY+31,r:18,color:'#ffda98',alpha:.1+(1-game.energy/ENERGY_MAX)*.15}]);
 
+      drawPops(camX, camY);
       /* HUD */
       frame9(2, 2, 170, 30, { bg: 'rgba(248,244,228,.95)' });
       text('DAY ' + game.day + '  NEWS ' + game.published + '/4  DOC ' + game.rareDocs + '/3', 8, 7, '#5b4226', 6);

@@ -240,8 +240,9 @@
   <script src="scripts/hd2d-art.js?v=lighting-audio-7"></script>
   <link rel="stylesheet" href="game-layout.css?v=7">
   <script src="scripts/game-layout.js?v=1" defer></script>
-  <link rel="stylesheet" href="abertura.css?v=1">
-  <script src="scripts/abertura.js?v=1" defer></script>
+  <link rel="stylesheet" href="abertura.css?v=2">
+  <script src="scripts/abertura.js?v=2" defer></script>
+  <script src="scripts/game-extras.js?v=1"></script>
   <script src="scripts/game-expansion.js?v=palace-maze-8"></script>
 </head>
 
@@ -274,7 +275,7 @@
     </div>
   </div>
 
-  <div class="kbd-bar">M: MAPA &nbsp;·&nbsp; ARROWS/WASD move &nbsp;·&nbsp; Z/ENTER act/hide &nbsp;·&nbsp; X/ESC status</div>
+  <div class="kbd-bar">M: MAPA &nbsp;·&nbsp; ARROWS/WASD move &nbsp;·&nbsp; SHIFT run (noisy) &nbsp;·&nbsp; Z/ENTER act, hide, ambush from behind &nbsp;·&nbsp; X/ESC status</div>
 
   <audio id="bgm" src="persona_5_life_will_change.mp3" loop preload="auto"></audio>
 
@@ -680,14 +681,14 @@
     };
     let pressQueue = [];
     window.addEventListener('keydown', e => {
-      const k = KEYMAP[e.key];
+      const k = KEYMAP[e.key] || KEYMAP[e.key.toLowerCase()];
       if (!k) return;
       e.preventDefault();
       initAudio();
       if (!keys[k]) pressQueue.push(k);
       keys[k] = true;
     });
-    window.addEventListener('keyup', e => { const k = KEYMAP[e.key]; if (k) keys[k] = false; });
+    window.addEventListener('keyup', e => { const k = KEYMAP[e.key] || KEYMAP[e.key.toLowerCase()]; if (k) keys[k] = false; });
 
     document.querySelectorAll('.dpad button').forEach(btn => {
       const dir = btn.dataset.dir;
@@ -887,6 +888,7 @@
     function finishStep() {
       GameAudio.sound('step-stone',{gain:.18,rate:game.step%2?1.04:.96});
       game.step++;
+      if (PASSO.correndo()) makeNoise();
       /* key pickup */
       for (const k of KEY_DEFS) {
         if (!game.keysHave[k.id] && k.x === game.px && k.y === game.py) {
@@ -919,7 +921,35 @@
     }
 
     /* ---------- guards ---------- */
+    /* Suspeita: o guarda precisa ver por um instante. De perto é rápido, de longe dá para recuar. */
+    function updateSuspicion(gd, dt, sees, dist) {
+      const before = gd.sus || 0;
+      if (sees) gd.sus = Math.min(1, before + dt * (dist < 22 ? 5 : dist < 40 ? 2.3 : 1.35) * (game.escape ? 1.6 : 1));
+      else gd.sus = Math.max(0, before - dt * .8);
+      if (before < .15 && gd.sus >= .15) GameAudio.sound('pickup', { gain: .35, rate: .7 });
+      if (sees) { gd.wait = Math.max(gd.wait, .12); lookAt(gd); }
+      return gd.sus >= 1;
+    }
+    function lookAt(gd) {
+      const dx = game.px - gd.px, dy = game.py - gd.py;
+      if (Math.abs(dx) >= Math.abs(dy)) { gd.fx = Math.sign(dx) || 1; gd.fy = 0; } else { gd.fy = Math.sign(dy) || 1; gd.fx = 0; }
+    }
+    /* Correr faz barulho: quem está perto vira para o som. */
+    function makeNoise() {
+      for (const gd of guards) if (!gd.stun && Math.hypot(gd.px - game.px, gd.py - game.py) < 3.6) { gd.wait = Math.max(gd.wait, .9); gd.heard = 1; lookAt(gd); }
+    }
+    /* Emboscada: por trás, [A] derruba a sombra por alguns segundos. */
+    function ambushTarget() {
+      return guards.find(gd => !gd.stun && (gd.sus || 0) < .5 && Math.hypot(gd.px - game.px, gd.py - game.py) < 1.5 &&
+        (game.px - gd.px) * gd.fx + (game.py - gd.py) * gd.fy < -.2);
+    }
+    function ambush(gd) {
+      gd.stun = 7; gd.sus = 0; game.slash = { x: gd.px, y: gd.py, t: 0 };
+      game.takedowns = (game.takedowns || 0) + 1; GameAudio.sound('impact', { gain: .8 });
+    }
     function updateGuard(gd, dt) {
+      if (gd.heard > 0) gd.heard -= dt;
+      if (gd.stun > 0) { gd.stun = Math.max(0, gd.stun - dt); if (!gd.stun) gd.wait = .5; return; }
       const sp = game.escape ? 3.6 : 2.0;
       gd.animT += dt * (sp / 2);
       if (gd.wait > 0) { gd.wait -= dt; return; }
@@ -1023,6 +1053,7 @@
       if (isA(p)) {
         if (game.hidden) { game.hidden = false; sfxHide(); }
         else if (tileAt(game.px, game.py) === 'vase') { game.hidden = true; sfxHide(); }
+        else if (ambushTarget()) ambush(ambushTarget());
         else {
           const f = facingTile(), ch = mapChar(f.x, f.y);
           if (ch === 'D' && !game.doorOpen) bumpDoor();
@@ -1037,7 +1068,7 @@
 
       if (!game.hidden) {
         if (game.moving) {
-          game.moveT += dt * 5.2;
+          game.moveT += dt * (PASSO.correndo() ? 8.4 : 5.4);
           if (game.moveT >= 1) { game.moving = false; game.moveT = 0; finishStep(); }
         } else {
           /* quick taps count too (queued press), then held keys */
@@ -1050,12 +1081,16 @@
         }
       }
 
+      if (game.slash && (game.slash.t += dt) > .4) game.slash = null;
+      if (game.hidden || game.grace > 0) for (const gd of guards) gd.sus = Math.max(0, (gd.sus || 0) - dt);
       /* guards patrol + detection */
       for (const gd of guards) updateGuard(gd, dt);
       if (game.grace <= 0 && !game.hidden && game.state === 'world') {
         const [pcx, pcy] = playerPixelCenter();
         for (const gd of guards) {
-          if (canSee(gd, pcx, pcy)) { spotPlayer(gd); break; }
+          if (gd.stun) continue;
+          const dist = Math.hypot(gd.px * T + 8 - pcx, gd.py * T + 8 - pcy);
+          if (updateSuspicion(gd, dt, canSee(gd, pcx, pcy), dist)) { gd.sus = 0; spotPlayer(gd); break; }
         }
       }
     }
@@ -1072,7 +1107,8 @@
         pts.push([gx + Math.cos(a) * d, gy + Math.sin(a) * d]);
       }
       const pulse = game.escape ? .26 + .08 * Math.sin(game.animClock * 8) : .18;
-      poly(pts, 'rgba(228,26,44,' + pulse + ')');
+      const s = gd.sus || 0;
+      poly(pts, s > .05 ? 'rgba(255,' + Math.round(200 - 170 * s) + ',40,' + (pulse + .14) + ')' : 'rgba(228,26,44,' + pulse + ')');
       g.strokeStyle = 'rgba(244,60,72,' + (pulse + .12) + ')';
       g.lineWidth = 1;
       g.beginPath();
@@ -1184,13 +1220,20 @@
       }
 
       /* vision cones under actors */
-      for (const gd of guards) drawCone(gd, camX, camY);
+      for (const gd of guards) if (!gd.stun) drawCone(gd, camX, camY);
 
       const entities=sceneProps.map(p=>({base:p.base,draw:()=>drawPalaceProp(p)}));
       for(const gd of guards){
         const dirKey=gd.fx===1?'right':gd.fx===-1?'left':gd.fy===-1?'up':'down';
-        const fr=actorFrame(SPR.guard,dirKey,gd.animT,gd.wait<=0);
-        entities.push({base:gd.py*T-camY+14,draw:()=>hd.drawGroundedActor(fr,gd.px*T-camX+8,gd.py*T-camY+14,tileAt(Math.round(gd.px),Math.round(gd.py))==='floor')});
+        const fr=actorFrame(SPR.guard,dirKey,gd.animT,gd.wait<=0&&!gd.stun);
+        entities.push({base:gd.py*T-camY+14,draw:()=>{
+          const gx=gd.px*T-camX+8,gy=gd.py*T-camY+14,floor=tileAt(Math.round(gd.px),Math.round(gd.py))==='floor';
+          if(gd.stun){g.save();g.globalAlpha=gd.stun<1.5&&Math.floor(gd.stun*10)%2?.75:.5;g.translate(gx,gy);g.rotate(1.35);g.translate(-gx,-gy);hd.drawGroundedActor(fr,gx,gy,false);g.restore();
+            for(let i=0;i<3;i++){const a=game.animClock*5+i*2.1;px(gx+Math.cos(a)*8,gy-9+Math.sin(a)*3,2,2,'#ffe27a');}return;}
+          hd.drawGroundedActor(fr,gx,gy,floor);
+          if(gd.sus>.05){px(gx-9,gy-31,18,4,'#12060a');px(gx-8,gy-30,16*gd.sus,2,gd.sus>.6?'#ff3b4c':'#ffd257');}
+          else if(gd.heard>0)textCShadow('?',gx,gy-34,'#ffd257',7);
+        }});
       }
       const blink=game.grace>0&&Math.floor(game.animClock*8)%2===0;
       if(!blink&&!game.hidden){
@@ -1199,6 +1242,9 @@
         entities.push({base:wy-camY+14,draw:()=>hd.drawGroundedActor(fr,wx-camX+8,wy-camY+14,tileAt(game.px,game.py)==='floor')});
       }
       entities.sort((a,b)=>a.base-b.base).forEach(e=>e.draw());
+      const prey=!game.hidden&&!game.msg&&!game.spot&&ambushTarget();
+      if(prey){const x=prey.px*T-camX+8,y=prey.py*T-camY-16;poly([[x-9,y-1],[x+9,y-3],[x+8,y+10],[x-8,y+11]],'#d01830');textC('A',x,y+1,'#fff',7);}
+      if(game.slash){const k=game.slash.t/.4,x=game.slash.x*T-camX+8,y=game.slash.y*T-camY+4,r=26*Math.min(1,k*2.2);g.save();g.globalAlpha=1-k;poly([[x-r,y+r*.5],[x+r,y-r*.62],[x+r*.9,y-r*.42]],'#fff');poly([[x-r*.8,y-r*.5],[x+r,y+r*.55],[x+r*.8,y+r*.66]],'#ff2b42');g.restore();}
       /* hidden: vase covers the player */
       if (game.hidden) {
         textCShadow('OCULTO', wx - camX + 8, wy - camY - 14, '#f4f2ec', 6);
@@ -1305,7 +1351,7 @@
         resetRun(); game.state = 'world';
         if (!introShown) {
           introShown = true;
-          showMsg(['Find 3 seals, then open the', 'vault and take THE DOSSIER.', 'Avoid red cones. Press A on', 'a vase to hide.'], () =>
+          showMsg(['Find 3 seals, then open the', 'vault and take THE DOSSIER.', 'Avoid the cones. Hide in vases', 'or strike guards from behind.'], () =>
             showMsg(['After the treasure, run back', 'to the entrance. B opens', 'your status and clues.']));
         }
       }
