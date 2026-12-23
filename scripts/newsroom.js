@@ -79,9 +79,6 @@
       label: 'Investigative Reporting', kicker: 'The investigations desk', title: 'Investigative Reporting', anchor: '#investigative', video: 'epstein',
       items: [
         { t: 'The Epstein–Brazil connection', k: 'BBC News Brasil · 9-part series', img: 'images/epstein.jpeg', d: 'Millions of released files searched with scrapers; the series led to a Federal Prosecution investigation in Brazil.', links: [['#epstein-investigation', 'Read the series'], ['https://www.bbc.com/news/articles/cr4576v66kno', 'In English ↗']] },
-        { t: "More than a year after Felca’s video on the sexualisation of minors, channels with millions of subscribers return to YouTube", k: 'BBC News Brasil', links: [['https://www.bbc.com/portuguese/articles/c6vg28rpzkd2o', 'Read the original ↗']] },
-        { t: "Lula opened Bolsonaro’s files but keeps spending and decisions from his own term secret", k: 'BBC News Brasil', links: [['https://www.bbc.com/portuguese/articles/cqdj1d3yd4pzo', 'Read the original ↗']] },
-        { t: "Meta runs more than 700 ads for banned betting sites, BBC analysis finds", k: 'BBC News Brasil', links: [['https://www.bbc.com/portuguese/articles/cw4gnvzzdjr7o', 'Read the original ↗']] },
         { t: 'The global industry of AI-generated fake doctors targeting elderly Brazilians', k: 'BBC News Brasil', img: 'images/reporting/saude.webp', credit: 'Getty Images', links: [[BBCPT + 'cz0j8lp5xmvo', 'Read the original ↗'], [BBCPT + 'cn4ddgl7vkno', 'Follow-up ↗']] },
         { t: 'Girls report sexual harassment at civic-military schools in Paraná', k: 'BBC News Brasil', img: 'images/reporting/escola.webp', credit: 'Governo do Paraná', links: [[BBCPT + 'c5ydlv11pe1o', 'Read the original ↗']] },
         { t: 'How fake bottle caps and seals fuel Brazil\'s counterfeit alcohol market', k: 'BBC News Brasil', img: 'images/reporting/rotulos.webp', credit: 'Reprodução / BBC News Brasil', links: [[BBCPT + 'ce84kg923ero', 'Read the original ↗']] },
