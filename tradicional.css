@@ -122,3 +122,14 @@ html #newsroom .nr-foot{left:var(--e);right:var(--e);bottom:18px}
 .award-list>li,.grant-list>li{grid-template-columns:minmax(0,1fr)}.award-list>li>*,.grant-list>li>*{grid-column:1!important;grid-row:auto!important}.research-step{grid-template-columns:minmax(0,1fr)}
 .work-bar h2{display:none}.work-bar button{font-size:16px}
 html #newsroom .nr-foot{bottom:14px}#newsroom{height:min(560px,66svh)}.fold-more{display:block;width:auto;margin-inline:0;text-align:left}}
+
+/* telas largas: textos de apoio crescem junto; a cena ocupa a largura toda */
+html body #newsroom{max-width:none;width:100%}
+html body #investigative .cards .card-article h3{font-size:clamp(25px,2.05vw,44px)!important}
+html body #investigative .cards .card-article p{font-size:clamp(18px,1.25vw,27px)!important}
+.tag,.when,.ar-venue,.osint-number,.report-photo figcaption,.ai-doctors-image figcaption{font-size:clamp(14px,.85vw,20px)}
+.story-link,.ar-link,.osint-card>a,.osint-links a,.recent-story-links a,.ai-instagram-link,.story-more>summary,.impact-card>button,.impact-card>h3,.axis-paper,.work-bar button,.award-source,.grant-source,.award-status,.research-step .degree,.research-step .output,.ar-authors,.portfolio-recognition p,.init-card .role,#short-videos>.container>p{font-size:clamp(16px,.95vw,23px)!important}
+.recent-translations,.ai-translation-note p,.ai-languages a{font-size:clamp(16px,.95vw,22px)!important}
+.show-more-btn,.fold-more{font-size:clamp(18px,1.05vw,25px)!important}
+.featured-video-story-links .story-link{font-size:clamp(19px,1.2vw,28px)!important}
+.logo{font-size:clamp(20px,1.3vw,31px)}
