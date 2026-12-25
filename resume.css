@@ -36,6 +36,8 @@ h1{font:500 clamp(50px,6.1vw,89px)/.99 var(--serif);letter-spacing:-.05em}
 }
 @media(max-width:385px){.cv-head{grid-template-columns:1fr 80px}.cv-head img{aspect-ratio:2/3}}
 @media print{
+ /* Só o currículo vai para o papel: some o que extensões do navegador acrescentam à página. */
+ html>:not(head,body),body>:not(main){display:none!important}
  @page{size:A4;margin:14mm}
  html,body{background:white!important;color:black!important;--ink:#111!important;--muted:#444!important;--line:#bbb!important;--gutter:0!important}
  nav,.progress-bar,.cv-index,.site-theme-toggle,.footer,.cv-links button,.cv-head img,.cv-label{display:none!important}
