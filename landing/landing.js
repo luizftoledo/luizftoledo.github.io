@@ -153,3 +153,6 @@ c.__draw=t=>{on=false;draw(t)}}
 document.querySelectorAll('.yt').forEach(e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;new IntersectionObserver((n,o)=>{if(!n[0].isIntersecting)return;o.disconnect();const v=e.dataset.yt,f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${v}?autoplay=1&mute=1&loop=1&playlist=${v}&playsinline=1&rel=0&hl=${TR('pt-BR','en')}`;f.title=e.dataset.t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';e.append(f)},{threshold:.35}).observe(e)});
 // Menu
 {const m=document.querySelector('.mn');addEventListener('click',e=>{if(m.open&&(!m.contains(e.target)||e.target.closest('nav a')))m.open=false});addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})}
+
+// Menu da redação 3D: a seta acompanha o mouse, o foco e as teclas para cima e para baixo.
+{const m=document.querySelector('.jogo');if(m){const a=[...m.querySelectorAll('a')],on=e=>a.forEach(x=>x.classList.toggle('on',x===e));a.forEach(e=>{e.addEventListener('pointerenter',()=>on(e));e.addEventListener('focus',()=>on(e))});m.addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();a[(a.indexOf(document.activeElement)+k+a.length)%a.length].focus()})}}
