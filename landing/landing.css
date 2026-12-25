@@ -37,7 +37,7 @@ figcaption{position:absolute;right:0;top:0;padding:6px 10px;background:#08090ce0
 .papel{justify-self:center;align-self:center;margin:var(--e);padding:clamp(24px,2.8vw,54px);width:min(100% - 2*var(--e),560px);aspect-ratio:1/1.3;background:#fbfaf6;color:#17181b;display:flex;flex-direction:column;justify-content:space-between;rotate:-3deg;font:400 16px/1.4 var(--sans)}.papel b{font:500 clamp(27px,2.7vw,48px)/1.06 var(--serif);letter-spacing:-.03em}
 .par:has(.papel){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 .lan canvas{position:absolute;inset:0;width:100%;height:100%}.lan{grid-template-rows:1fr auto}.lan h2{font-size:14.4vw;line-height:.86;letter-spacing:-.065em;white-space:nowrap;margin-left:-.03em}.lan p:first-child{margin:0 0 .7em}.lan .tx p{font-size:clamp(26px,3vw,58px)}
-.fim{background:#111}.fim>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fim .tx{align-self:end;justify-self:start;background:#0b0b0d;max-width:min(54vw,960px);padding:clamp(28px,3vw,56px) var(--e)}
+.fim{background:#111}.fim>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fim .tx{align-self:end;justify-self:start;background:#0b0b0d;max-width:min(54vw,960px);padding:clamp(28px,3vw,56px) var(--e)}
 .bt{display:inline-block;margin-top:26px;padding:17px 28px;background:#d8202f;color:#fff;font:600 20px/1 var(--sans)}.bt:hover{background:#fff;color:#0b0b0d}
 .fim h2{font-size:clamp(42px,4.6vw,90px)}.trad{font-size:clamp(19px,1.5vw,27px)}.ou{display:flex;flex-wrap:wrap;gap:4px 26px;font:500 17px/1.4 var(--sans);letter-spacing:0;margin-top:20px}.ou a{padding:8px 0;text-decoration:underline;text-underline-offset:5px}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
@@ -53,7 +53,7 @@ figcaption{position:absolute;right:0;top:0;padding:6px 10px;background:#08090ce0
 .par{align-content:center}.par .tela{order:-1;align-self:start}.par .tx{align-self:start}.papel{width:70vw;margin:30px auto 4px;padding:20px;font-size:13px}.papel b{font-size:22px}
 .lan h2{white-space:normal;font-size:27.5vw}
 .f{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.f a{flex:0 0 66vw;aspect-ratio:9/13;scroll-snap-align:start}
-.fim{grid-template-rows:42svh auto}.fim>img{height:46svh;object-position:72% 50%}.fim .tx{grid-row:2;max-width:none;width:100%;padding:28px 20px 36px}
+.fim{grid-template-rows:42svh auto}.fim>video{height:46svh;object-position:72% 50%}.fim .tx{grid-row:2;max-width:none;width:100%;padding:28px 20px 36px}
 }
 
 /* idioma */
