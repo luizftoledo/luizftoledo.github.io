@@ -74,3 +74,12 @@
   window.addEventListener('hashchange', () => reveal(location.hash)?.scrollIntoView());
   unfold(document.getElementById(location.hash.slice(1)));
 })();
+
+// Menu: fecha com Esc ou com um clique fora dele.
+(() => {
+  const nav = document.getElementById('site-nav'), list = document.getElementById('navLinks'), button = document.getElementById('menuToggle');
+  if (!nav || !list || !button) return;
+  const close = () => { list.classList.remove('open'); button.setAttribute('aria-expanded', 'false'); };
+  document.addEventListener('click', event => { if (!nav.contains(event.target)) close(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && list.classList.contains('open')) { close(); button.focus(); } });
+})();
