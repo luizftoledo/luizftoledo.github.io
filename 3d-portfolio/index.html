@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <script>if(new URLSearchParams(location.search).get('lang')==='pt')document.documentElement.lang='pt-BR'</script>
   <link rel="preload" as="image" href="./assets/studio-BYUjPfae.webp">
+  <link rel="preload" as="fetch" crossorigin href="./models/packed/luiz.glb">
+  <link rel="preload" as="fetch" crossorigin href="./models/packed/office_chair.glb">
   <title>Luiz Fernando Toledo | 3D portfolio</title>
   <meta name="description" content="Explore Luiz Fernando Toledo’s interactive journalism portfolio and curriculum vitae." />
   <link rel="canonical" href="https://luizftoledo.github.io/3d-portfolio/" />
@@ -13,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <script>
     // Celular: reduz as texturas pela metade ao abrir, para a página não estourar a memória e recarregar sozinha.
-    if((matchMedia('(pointer: coarse)').matches||innerWidth<=820)&&window.createImageBitmap){
+    if((matchMedia('(pointer: coarse)').matches||innerWidth<=820||(navigator.deviceMemory||8)<=4)&&window.createImageBitmap){
       const original=window.createImageBitmap.bind(window);
       let queue=Promise.resolve();
       // Uma imagem por vez: abrir todas juntas é o pico que derruba o navegador.
@@ -50,10 +52,10 @@
       return true;
     };
   </script>
-  <link rel="stylesheet" href="./tutorial.css?v=2">
 
-  <script type="module" crossorigin src="./assets/index-DhLt-p9u.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-9k7dPKcc.css">
+
+  <script type="module" crossorigin src="./assets/index-Cho9XEjh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D9xm6jcP.css">
 </head>
 <body>
   <div id="canvas-wrap"></div>
@@ -69,7 +71,7 @@
     </div>
     <div class="load-copy">
       <p class="load-category"><span lang="en">3D journalism portfolio</span><span lang="pt">Portfólio jornalístico em 3D</span></p>
-      <h2 id="loader-title">Luiz Fernando<br>Toledo</h2>
+      <h2 id="loader-title"><span lang="en">Newsroom</span><span lang="pt">Redação</span></h2>
       <div class="load-meter">
         <div class="load-row">
           <p id="loader-status" role="status"><span lang="en">Opening the 3D portfolio</span><span lang="pt">Abrindo o portfólio em 3D</span></p>
@@ -109,6 +111,7 @@
     <button class="dismiss" type="button">×</button>
     <h2 id="guide-heading"></h2><p></p>
     <nav></nav>
+    <div class="extras"></div>
     <footer><button class="more" type="button"></button><button class="switch" type="button"></button></footer>
   </aside>
   <nav id="scene-controls" aria-label="Portfolio and scene controls">
@@ -154,9 +157,11 @@
 
         <div class="monitor-actions">
           <button type="button" class="mon-link-btn" id="btn-back-subpage" hidden>← Back</button>
+          <details id="reader-actions"><summary aria-label="Options">•••</summary><div>
           <button type="button" class="mon-link-btn" id="btn-toggle-fullsite">Full page</button>
           <button type="button" class="mon-link-btn lang-btn" id="btn-modal-lang" title="Mudar idioma">Português</button>
           <a class="mon-link-btn ext-desktop-only" id="btn-ext-open" href="../traditional-portfolio.html" target="_blank" rel="noopener">New tab ↗</a>
+          </div></details>
           <button type="button" class="back-3d-btn" id="btn-close-screen">← Back to 3D</button>
         </div>
       </div>
